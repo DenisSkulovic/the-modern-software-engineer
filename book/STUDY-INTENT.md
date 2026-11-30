@@ -5,6 +5,14 @@ Manuscript voice/structure rules stay separate. Interview simulation mechanics l
 
 If an agent’s advice conflicts with this file, **this file wins** unless the user explicitly overrides it in the conversation.
 
+## Active-recall track (2026-12-01)
+
+For project-grounded technical interview preparation, prefer [Engineering Recall](engineering-recall/README.md): cold scenario questions, visual feedback, current source/test investigation, transfer and spaced retrieval. It is the active practice track requested by the learner; lectures remain optional reference material, and realistic Interview Lab simulations retain their separate protocol.
+
+The listen-first guidance below still applies when the learner chooses passive refresh, but it does not override the active-recall track. Its separate topic ledger records observed cold recall, never synthetic lecture completion. No catalogue-completion gate before applications or interviews.
+
+Use the local scheduler when the learner supplies its output or asks to record a real assessment; do not invent or publish personal scores.
+
 ---
 
 ## Who this is for

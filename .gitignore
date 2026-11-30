@@ -27,3 +27,6 @@ book/tools/_scratch/
 # Optional: uncomment to keep personal study notes off GitHub
 # book/students/*/ledger.yaml
 # book/students/*/progress.md
+
+# Private active-recall scores (public repository)
+book/students/*/recall.local.jsonl

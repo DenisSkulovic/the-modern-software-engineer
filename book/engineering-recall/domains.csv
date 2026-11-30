@@ -1,0 +1,18 @@
+domain,title,offscreen_routes
+ARC,Architecture and system design,docs/architecture/01-system-and-ownership.md;docs/technical/platform/topology.md
+RUN,"Runtime, networking and concurrency foundations",docs/architecture/06-runtime-and-deployment.md;apps/worker/README.md
+DAT,Database design and query performance,docs/architecture/03-data-and-transactions.md;docs/technical/platform/data-and-persistence.md;packages/db/README.md
+TXN,"Transactions, locking and consistency",docs/architecture/03-data-and-transactions.md;docs/technical/engine/concurrency-and-recovery.md
+MSG,"Queues, streams and distributed workers",docs/technical/platform/execution-and-delivery.md;docs/architecture/02-one-turn.md
+WF,Durable workflows and recovery,docs/technical/platform/execution-and-delivery.md;evidence/runs/2026-11-29-durable-execution-e1.md
+RES,Resilience and failure containment,docs/architecture/04-failure-and-recovery.md;docs/technical/engine/concurrency-and-recovery.md
+CACHE,Caching and data delivery,docs/architecture/07-client-and-trust.md;docs/technical/platform/data-and-persistence.md
+API,HTTP APIs and service contracts,docs/technical/platform/http-api-and-client-contracts.md;apps/api/README.md
+SEC,"Security, identity, authorization and privacy",docs/technical/platform/identities-and-access.md;docs/architecture/07-client-and-trust.md
+FE,"Frontend, browser and client state",apps/web/README.md;docs/architecture/07-client-and-trust.md
+INF,"Containers, Kubernetes and infrastructure",docs/architecture/06-runtime-and-deployment.md;docs/technical/platform/topology.md
+OBS,"Observability, SRE and performance",docs/technical/platform/observability-native-infrastructure.md;docs/architecture/04-failure-and-recovery.md
+DEL,"Delivery, testing and change safety",docs/technical/platform/verification-programmes.md;ENGINEERING.md
+APP,Application engineering and TypeScript/Python,apps/api/README.md;apps/web/README.md;ENGINEERING.md
+AI,"AI integration, agents and spend governance",docs/technical/platform/inference.md;docs/technical/storyteller/operation-and-controller.md
+PRO,Production judgment and interview synthesis,docs/architecture/README.md;STATUS.md;ENGINEERING.md

@@ -11,3 +11,4 @@ Start in [`book/README.md`](book/README.md).
 - Status model: [`book/STATUS.md`](book/STATUS.md)
 - Study ledger: [`book/students/`](book/students/)
 - Interview Lab: [`book/interview-lab/`](book/interview-lab/)
+- Engineering Recall: [`book/engineering-recall/`](book/engineering-recall/) — scenario-first practice with a living codebase and spaced review.
