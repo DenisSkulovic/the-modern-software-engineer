@@ -1,244 +1,261 @@
-id,domain,priority,topic,cold_question
-ARC-01,ARC,core,Module and service boundaries,A new service needs access to a module's private tables. Where should the boundary be and why?
-ARC-02,ARC,core,Modular monolith versus microservices,A small team wants to split every module into its own service. What costs and benefits change?
-ARC-03,ARC,core,State ownership and invariants,Two services both believe they own the current campaign state. How do you prevent contradictory truth?
-ARC-04,ARC,core,Synchronous versus asynchronous work,An operation takes 45 seconds. What should the request contract and execution model be?
-ARC-05,ARC,core,Coupling and dependency direction,A domain module imports a transport client and persistence adapter. What changes would you make and why?
-ARC-06,ARC,core,Horizontal versus vertical scaling,A service is slow under traffic. How would you choose between bigger instances and more replicas?
-ARC-07,ARC,core,Stateless services and externalized state,A request succeeds only when it lands on the same instance as the previous request. What breaks during scaling?
-ARC-08,ARC,core,Capacity estimation and bottleneck analysis,Traffic doubles and one subsystem saturates. Estimate demand and identify the first constraint.
-ARC-09,ARC,core,Consistency versus availability under partitions,Two nodes cannot communicate. Which operations should proceed and what guarantees are sacrificed?
-ARC-10,ARC,core,Read/write models and CQRS,A complex dashboard puts pressure on transactional writes. Would you separate the read path?
-ARC-11,ARC,extension,Event-driven architecture and temporal coupling,A producer emits domain events instead of calling consumers. What coupling still exists?
-ARC-12,ARC,extension,Multi-region architecture and data locality,"A service expands to another continent. What changes about latency, consistency and data placement?"
-ARC-13,ARC,extension,Incremental architecture evolution and strangler migration,Replace an obsolete backend while old clients still exist. How do you choose a safe cutover boundary?
-ARC-14,ARC,extension,Partition ownership and routing,A workload is divided by account. How do you route it and move ownership without losing writes?
-RUN-01,RUN,core,"Processes, threads and isolation",A CPU-heavy calculation freezes request handling. Explain the execution and isolation options.
-RUN-02,RUN,core,Node.js event loop and microtasks,A promise-heavy handler delays timers and other requests. Explain why and how to diagnose it.
-RUN-03,RUN,core,Async I/O versus CPU-bound work,Async functions do not make a computation faster. What can be parallelized and what cannot?
-RUN-04,RUN,core,"Worker threads, processes and pools",A service must process CPU-heavy documents. Choose a concurrency model and bound the pool.
-RUN-05,RUN,core,Race conditions and critical sections,Two requests read the same value and then update it. Show the interleaving and possible fixes.
-RUN-06,RUN,core,Memory visibility and atomic operations,Two threads share a mutable counter. What guarantees do synchronization primitives supply?
-RUN-07,RUN,core,"TCP connections, retransmission and half-open connections",A connection appears established but the peer has vanished. How is failure discovered?
-RUN-08,RUN,core,"HTTP versions, connection reuse and multiplexing",Many small API requests have high latency. Explain what connection reuse and HTTP/2 change.
-RUN-09,RUN,core,DNS resolution and caching,A service moves to a new address but clients keep contacting the old one. Why?
-RUN-10,RUN,core,TLS and certificate trust,A client rejects an endpoint with a certificate error. Explain the trust chain and termination boundary.
-RUN-11,RUN,core,Connection and socket exhaustion,A service opens an outbound connection per request. What fails first under load?
-RUN-12,RUN,extension,Monotonic clocks and wall-clock skew,Two workers disagree about when a lease expires. Which time source and authority should be used?
-RUN-13,RUN,extension,"Memory allocation, garbage collection and leaks","Heap usage grows after every request burst. Distinguish retained objects, allocation pressure and normal GC."
-RUN-14,RUN,extension,Complexity and data structure choice,A hot path repeatedly scans a growing collection. Choose a better structure and quantify the trade-off.
-DAT-01,DAT,core,Relational versus document modeling,Design a system with strict financial invariants and flexible content. Where does each model fit?
-DAT-02,DAT,core,"Primary, foreign and unique keys",An application checks that a record is unique before inserting it. Why is that insufficient?
-DAT-03,DAT,core,Normalization and denormalization,A read-heavy view needs expensive joins. When is redundancy appropriate and how is it kept consistent?
-DAT-04,DAT,core,Index selectivity and composite index order,A query filters by tenant and time and sorts by timestamp. Design and explain a candidate index.
-DAT-05,DAT,core,Query plans and EXPLAIN ANALYZE,An indexed query still scans most of the table. What evidence would you inspect?
-DAT-06,DAT,core,N+1 queries and batching,A page issues a separate query for every item. How would you reduce round trips without unbounded reads?
-DAT-07,DAT,core,Offset versus keyset pagination,A frequently updated table produces duplicate rows across pages. What cursor semantics solve this?
-DAT-08,DAT,core,Connection pooling and pool sizing,Twenty API replicas each open a large pool. Why can more replicas lower database throughput?
-DAT-09,DAT,core,SQL injection and parameterization,A dynamic filter incorporates user input. Where must parameters and allowlists be used?
-DAT-10,DAT,core,Schema migrations and expand/contract,Old and new application versions run simultaneously. How do you safely change a required column?
-DAT-11,DAT,core,"Backups, point-in-time recovery and restore testing",An accidental deletion is discovered hours later. What recovery capability is required?
-DAT-12,DAT,core,Database replication and replica lag,A user writes data and immediately reads an old version. How do you provide read-your-writes?
-DAT-13,DAT,extension,Sharding and hot partitions,One tenant dominates writes. Choose a partition key and discuss skew and rebalancing.
-DAT-14,DAT,extension,"MVCC, vacuum and table bloat",Long transactions prevent old row versions from being reclaimed. Explain the impact.
-DAT-15,DAT,extension,Write-ahead logs and crash recovery,The database crashes after reporting commit. What must have been made durable?
-DAT-16,DAT,extension,Object storage and database references,A document blob upload succeeds but its SQL pointer does not. How should the system reconcile it?
-TXN-01,TXN,core,ACID and transaction boundaries,A change modifies three related records. Which guarantees require one transaction?
-TXN-02,TXN,core,Isolation levels and anomalies,"Explain dirty reads, non-repeatable reads and phantoms with concrete interleavings."
-TXN-03,TXN,core,Lost updates and optimistic concurrency,Two clients edit the same revision. How can an expected version prevent overwriting newer work?
-TXN-04,TXN,core,Pessimistic row locking,Two operations compete for one resource. When would you lock before updating?
-TXN-05,TXN,core,Deadlocks and lock ordering,Transactions acquire the same two rows in opposite order. How do you detect and prevent the problem?
-TXN-06,TXN,core,Serializable isolation and retryable conflicts,A multi-row invariant is violated under snapshot isolation. What changes at serializable isolation?
-TXN-07,TXN,core,Atomic conditional writes and compare-and-swap,Only one worker may advance a state. Express the atomic condition and interpret zero affected rows.
-TXN-08,TXN,core,Idempotency keys and operation identity,A client times out and repeats a create command. How do you avoid duplicating its effect?
-TXN-09,TXN,core,Transactional outbox,A database commit succeeds and message publication fails. How do you preserve the intent to publish?
-TXN-10,TXN,core,Inbox deduplication and atomic consumption,A broker redelivers after a successful database write. Where must deduplication be enforced?
-TXN-11,TXN,core,Saga compensation,A multi-service operation fails after some side effects commit. What can compensation actually undo?
-TXN-12,TXN,core,"Leases, fencing tokens and stale holders",A paused worker wakes after its lease expires. How do you stop it from writing over its successor?
-TXN-13,TXN,extension,Distributed transactions and two-phase commit,Two independent databases must agree on one outcome. Discuss coordination costs and failure states.
-TXN-14,TXN,extension,Event sourcing and projections,Reconstruct state from an event log. How do schema evolution and projection lag complicate it?
-TXN-15,TXN,extension,Snapshot isolation and write skew,Two transactions read the same invariant but update disjoint rows. Why can both commit incorrectly?
-MSG-01,MSG,core,"At-most-once, at-least-once and exactly-once semantics",A consumer crashes between the side effect and acknowledgment. What delivery guarantee is realistic?
-MSG-02,MSG,core,Acknowledgment and visibility timeout,A long-running job becomes visible to another worker. Why and how should ownership be handled?
-MSG-03,MSG,core,Consumer groups and partition ordering,Jobs for one account must be ordered but other accounts can run concurrently. Design the routing.
-MSG-04,MSG,core,Worker concurrency limits and prefetch,A consumer receives far more jobs than it can finish. What does bounded prefetch change?
-MSG-05,MSG,core,Backpressure and queue growth,Producer rate exceeds consumer rate. How do you detect and bound the accumulating backlog?
-MSG-06,MSG,core,Poison messages and dead-letter queues,A malformed event fails forever. When should it stop retrying and how is it recovered?
-MSG-07,MSG,core,Retry scheduling and delayed delivery,A failed job should retry later without occupying a worker. Where is the delay stored?
-MSG-08,MSG,core,Message schema evolution,A new producer publishes a field old consumers cannot handle. Design the compatibility rollout.
-MSG-09,MSG,core,Queue versus pub/sub versus durable event log,"One job has one executor, but several systems need notification. Pick appropriate semantics."
-MSG-10,MSG,core,"Ordering, duplicates and out-of-order events",Version 4 arrives before version 3. What should the consumer do?
-MSG-11,MSG,core,Graceful worker drain and shutdown,A deployment terminates workers with in-flight jobs. How should admission and acknowledgment behave?
-MSG-12,MSG,extension,Kafka offsets and rebalancing,A consumer commits an offset then crashes. Compare committing before versus after processing.
-MSG-13,MSG,extension,Work stealing and fairness,One worker has a hot shard while others are idle. How would you improve utilization without violating ownership?
-MSG-14,MSG,extension,Replay and retention policy,A consumer is offline for a week. How can it catch up without corrupting current state?
-WF-01,WF,core,Durable workflows versus in-memory orchestration,An operation spans minutes and several process restarts. Where should its progress live?
-WF-02,WF,core,Deterministic workflow replay,A workflow is replayed after a restart. Why are direct time and random calls risky?
-WF-03,WF,core,Workflow versus activity boundaries,An external API must be called from a durable execution. What is replayed and what is retried?
-WF-04,WF,core,Activity idempotency and external side effects,A payment-like request succeeds but its result is lost. Can the workflow safely retry?
-WF-05,WF,core,Durable timers and deadlines,A workflow waits hours before proceeding. Why not keep a timer inside one process?
-WF-06,WF,core,"Workflow IDs, reservations and duplicate starts",Two clients start the same logical operation concurrently. How do you bind its identity?
-WF-07,WF,core,Cancellation and compensation,A user cancels a running workflow after one activity succeeds. What outcomes must be distinguished?
-WF-08,WF,core,State machines and legal transitions,A late completion arrives after a terminal failure. How do you keep the state machine valid?
-WF-09,WF,core,Unknown outcome reconciliation,A remote operation times out and neither success nor failure is known. How do you resolve uncertainty?
-WF-10,WF,extension,Workflow history growth and continue-as-new,A workflow runs for months and accumulates history. How do you preserve state without unbounded replay?
-WF-11,WF,extension,Workflow versioning across deployments,Existing workflows replay against changed code. How can deployment avoid nondeterminism?
-WF-12,WF,extension,"Signals, queries and updates",A running workflow receives external input and exposes status. Compare the semantics and durability.
-RES-01,RES,core,Timeouts and deadline propagation,Three nested calls each have a 10-second timeout. The client can wait only 5 seconds. Fix the budget.
-RES-02,RES,core,Exponential backoff and jitter,Thousands of clients retry simultaneously after an outage. How does randomized backoff help?
-RES-03,RES,core,Retry classification and retry budgets,"A provider returns 400, 429 and 503. Which failures deserve retries and how many?"
-RES-04,RES,core,Circuit breakers,"A dependency is failing and requests pile up. Describe closed, open and half-open behavior."
-RES-05,RES,core,Bulkheads and resource isolation,One unhealthy dependency consumes all worker threads. How can pools and concurrency isolation limit damage?
-RES-06,RES,core,Load shedding and admission control,Traffic exceeds safe capacity. Which work should be refused and how should clients respond?
-RES-07,RES,core,Graceful degradation and stale fallback,A secondary feature fails but core operations remain possible. What fallback is honest and safe?
-RES-08,RES,core,Cascading failures and retry amplification,Every layer retries three times. Explain amplification and how to constrain it.
-RES-09,RES,core,Health checks versus actual availability,A process answers health probes but cannot reach its database. What should readiness mean?
-RES-10,RES,core,Partial failure and ambiguous acknowledgment,A remote server commits but the network drops its response. Why is timeout not failure?
-RES-11,RES,core,Recovery objectives RTO and RPO,A service loses its database. Translate recovery-time and data-loss requirements into a plan.
-RES-12,RES,extension,Fault injection and chaos experiments,Prove a worker crash does not lose accepted work. Design a controlled test and oracle.
-RES-13,RES,extension,Hedged requests and tail latency,A few read requests are unusually slow. When do duplicate requests help or worsen overload?
-RES-14,RES,extension,Disaster recovery and failover fencing,The primary region fails and a secondary takes over. How do you prevent both regions accepting writes?
-CACHE-01,CACHE,core,"Cache-aside, read-through and write-through","A read-heavy object is cached. Compare who loads, writes and invalidates the cache."
-CACHE-02,CACHE,core,"TTL, freshness and invalidation",A user changes a setting but sees old values. Choose an acceptable consistency contract.
-CACHE-03,CACHE,core,Cache stampedes and request coalescing,A hot key expires and thousands of requests query SQL. How do you prevent a thundering herd?
-CACHE-04,CACHE,core,Cache keys and tenant isolation,Two tenants request the same object ID. What must the cache key and authorization boundary contain?
-CACHE-05,CACHE,core,Negative caching and stale absence,"A missing object is cached, then created. How should negative entries expire or be invalidated?"
-CACHE-06,CACHE,core,Eviction and working-set sizing,Redis runs out of memory. Which keys are evicted and how does that affect correctness?
-CACHE-07,CACHE,core,"HTTP caching, ETags and conditional requests",A browser repeatedly fetches unchanged content. Explain revalidation and cache directives.
-CACHE-08,CACHE,core,CDN caching and private responses,A CDN serves an authenticated page to the wrong user. What cache policy prevents this?
-CACHE-09,CACHE,extension,Cache consistency across replicas,An invalidation message is missed by one instance. How can stale state be bounded and detected?
-CACHE-10,CACHE,extension,Distributed cache failure behavior,Redis goes offline. Which operations can fall back to SQL and which should fail closed?
-API-01,API,core,REST resource design and HTTP semantics,Design a create/update/delete API with appropriate safe and idempotent methods and status codes.
-API-02,API,core,Request validation and boundary schemas,A client supplies unexpected fields and an invalid enum. Where should it be rejected?
-API-03,API,core,Error contracts and safe disclosure,An internal dependency throws detailed errors. What should the client receive and what should logs retain?
-API-04,API,core,Synchronous responses versus 202 Accepted,A command is accepted but not completed. What resource or status should the API expose?
-API-05,API,core,API idempotency and replayed responses,A duplicate POST arrives with the same key but a different payload. What is the correct contract?
-API-06,API,core,"Pagination, filtering and stable ordering","A large result set changes during navigation. Define a stable, bounded API response."
-API-07,API,core,API versioning and backward compatibility,A required field changes meaning. How do you evolve clients and servers independently?
-API-08,API,core,Rate limiting and per-tenant quotas,One tenant uses most of the API capacity. Choose an algorithm and rejection policy.
-API-09,API,core,API gateway and reverse proxy boundaries,A public edge routes to internal services. Which controls belong at the edge versus inside the service?
-API-10,API,core,"SSE, WebSockets and polling",A long-running task streams progress to a browser. Choose a transport and explain recovery.
-API-11,API,core,"Streaming reconnect, cursors and missed events",A browser disconnects during a stream. How should it resume and reconcile current state?
-API-12,API,core,OpenAPI and generated client contracts,Frontend and backend disagree about a response field. How can contracts and generated types prevent drift?
-API-13,API,extension,GraphQL and query cost controls,Clients request deeply nested fields. How do you limit complexity and prevent N+1 queries?
-API-14,API,extension,"Webhook signing, replay and delivery",A provider delivers the same signed webhook twice. How do you authenticate and deduplicate it?
-API-15,API,extension,gRPC and RPC deadline semantics,Internal services exchange typed messages at high volume. Compare RPC to HTTP JSON and discuss deadlines.
-SEC-01,SEC,core,Authentication versus authorization,A valid user requests another user's resource. Why is authentication insufficient?
-SEC-02,SEC,core,"Sessions, cookies and bearer tokens","Choose how a browser proves identity to an API. Explain theft, expiry and revocation risks."
-SEC-03,SEC,core,OAuth 2.0 and OpenID Connect,"A product supports external sign-in. Distinguish authorization, authentication and token roles."
-SEC-04,SEC,core,Access token lifetime and refresh rotation,A refresh token is stolen and used twice. How does rotation help and what must be revoked?
-SEC-05,SEC,core,Object-level authorization and IDOR,A client changes an object identifier in a URL. Where must the access check happen?
-SEC-06,SEC,core,Tenant isolation and scoped queries,A repository method receives only an object ID. How do you make cross-tenant access hard to express?
-SEC-07,SEC,core,Role-based and attribute-based access control,Support staff may view some accounts but not others. Model permissions without overgranting.
-SEC-08,SEC,core,CSRF and cookie-based authentication,A malicious website submits a state-changing request. What browser and server controls mitigate it?
-SEC-09,SEC,core,XSS and output encoding,User-supplied rich text renders in the browser. Which contexts need sanitization or escaping?
-SEC-10,SEC,core,CORS and browser origin policy,A browser blocks cross-origin requests. Why is CORS not an API authorization system?
-SEC-11,SEC,core,Secrets management and rotation,A credential appears in source or logs. What containment and rotation actions are needed?
-SEC-12,SEC,core,Least privilege and service identity,A worker can administer every database. How should its privileges and credentials be narrowed?
-SEC-13,SEC,core,Network segmentation and private services,An internal worker endpoint is accidentally internet-facing. What controls should prevent it?
-SEC-14,SEC,core,SSRF and outbound destination restrictions,An API fetches a user-provided URL. What prevents access to internal metadata and services?
-SEC-15,SEC,core,Encryption at rest and in transit,A database snapshot is leaked. Which threats does encryption address and which does it not?
-SEC-16,SEC,core,Audit logging and sensitive-data redaction,An admin changes a user's record. What audit evidence is required without logging secrets?
-SEC-17,SEC,core,"Privacy, deletion and retention","A user requests deletion. How do you handle replicas, derived data, backups and logs?"
-SEC-18,SEC,extension,Threat modeling and trust boundaries,Draw the assets and attack surfaces of a user command that triggers an external model call.
-SEC-19,SEC,extension,Supply-chain integrity and dependency risk,A transitive package is compromised. What controls can detect or reduce exposure?
-SEC-20,SEC,extension,Authorization revocation and stale in-flight work,Permissions are revoked while a job is executing. At what boundaries should authority be rechecked?
-FE-01,FE,core,Browser rendering and performance,A large interaction causes layout and paint delays. How do you measure and reduce the work?
-FE-02,FE,core,React render lifecycle and state snapshots,A handler reads old state after scheduling an update. Explain the render and closure model.
-FE-03,FE,core,"Effects, dependencies and cleanup",A component launches a request then unmounts. What needs cleanup and why?
-FE-04,FE,core,Stale closures and request races,A search for A finishes after a newer search for B. How do you prevent stale results?
-FE-05,FE,core,Client state versus server state,A page stores fetched data in multiple global stores. How do you decide the authority and cache owner?
-FE-06,FE,core,"Query cache keys, invalidation and refetch",A mutation succeeds but cached lists remain stale. What should be invalidated and when?
-FE-07,FE,core,Optimistic updates and rollback,"A UI displays a pending edit immediately, then the server rejects it. How should it reconcile?"
-FE-08,FE,core,"SSR, CSR, SSG and hydration",A page shows content before JavaScript is interactive. Explain the rendering options and trade-offs.
-FE-09,FE,core,Next.js server/client component boundaries,A component needs a secret and an interactive button. Where does each responsibility belong?
-FE-10,FE,core,Hydration mismatches and deterministic rendering,Server and browser produce different markup. Explain likely causes and remedies.
-FE-11,FE,core,"Form validation, async submission and duplicates",A user double-clicks submit on a slow network. What client and server controls are needed?
-FE-12,FE,core,"Loading, empty, error and unauthorized states",A cached page is still visible after permission revocation. Which presentation should win?
-FE-13,FE,core,Accessibility and keyboard semantics,A custom interactive control works only with a mouse. How do you fix semantics and focus?
-FE-14,FE,core,"Bundle splitting, lazy loading and network waterfalls",The initial route downloads too much JavaScript. Identify and improve critical loading paths.
-FE-15,FE,extension,React reconciliation and stable keys,Rows reorder and inputs keep the wrong state. Explain identity and keys.
-FE-16,FE,extension,Virtualization and large lists,A page renders tens of thousands of rows. How can windowing change memory and rendering cost?
-FE-17,FE,extension,Frontend security boundaries and public bundles,A server environment variable reaches a client bundle. Explain why build-time and server-only boundaries matter.
-INF-01,INF,core,Containers versus virtual machines,"Explain process isolation, filesystem layers and what a container shares with its host."
-INF-02,INF,core,Immutable images and reproducible builds,Two deployments of the same tag run different code. How do content-addressed artifacts help?
-INF-03,INF,core,"Kubernetes Pods, Deployments and ReplicaSets",A process crashes and a rolling release begins. Explain who recreates and replaces Pods.
-INF-04,INF,core,"Services, DNS and load balancing",A client needs to reach changing Pod IPs. How do service discovery and endpoints work?
-INF-05,INF,core,"Readiness, liveness and startup probes",A slow-starting process is repeatedly restarted. Which probes should govern each behavior?
-INF-06,INF,core,"Requests, limits and resource contention","A container is OOM-killed or CPU-throttled. Explain requests, limits and diagnosis."
-INF-07,INF,core,Rolling updates and termination grace,"An old Pod is terminated while serving traffic. How should routing, readiness and drain coordinate?"
-INF-08,INF,core,Horizontal pod autoscaling,An async worker scales poorly on CPU metrics. Which signals better represent demand?
-INF-09,INF,core,"Configuration, Secrets and environment injection",A new config is applied but existing processes retain old values. Explain update semantics.
-INF-10,INF,core,Persistent volumes and stateful workloads,"A database Pod is rescheduled. What storage, identity and recovery properties matter?"
-INF-11,INF,core,Ingress and TLS termination,Expose only selected HTTP routes. Where should routing and trust termination happen?
-INF-12,INF,core,Environment parity and isolation,Local tests pass but staging uses different credentials and dependencies. How can you reduce drift?
-INF-13,INF,extension,"Kubernetes scheduling, affinity and disruption budgets",A node is drained and all replicas become unavailable. What placement constraints help?
-INF-14,INF,extension,Infrastructure as code and reconciliation,Someone manually changes a cloud resource. How does declarative infrastructure detect and manage drift?
-INF-15,INF,extension,Cloud primitives and managed-service trade-offs,"Choose managed versus self-hosted DB, queue and object storage under team and reliability constraints."
-OBS-01,OBS,core,"Logs, metrics and distributed traces",A request fails across three services. What does each signal reveal that the others cannot?
-OBS-02,OBS,core,Correlation IDs and trace context propagation,A background worker cannot be linked to its originating request. How should context cross the queue?
-OBS-03,OBS,core,"SLIs, SLOs and error budgets","Define user-visible availability and latency objectives, then decide when reliability work is urgent."
-OBS-04,OBS,core,Latency percentiles and tail amplification,Average latency is fine but users complain. Interpret p95 and p99 and explain fan-out effects.
-OBS-05,OBS,core,RED and USE diagnostic methods,"A system is slow. Which rate, error, duration, utilization, saturation and error signals would you inspect?"
-OBS-06,OBS,core,Metric cardinality and label design,Metrics include user IDs and memory explodes. How do you retain useful dimensions safely?
-OBS-07,OBS,core,Alerting and symptom versus cause,An alert fires on every CPU spike. Design an alert that reflects actionable user impact.
-OBS-08,OBS,core,Profiling and bottleneck diagnosis,"Requests are slow but CPU is low. How would you distinguish I/O waits, locking and queue delay?"
-OBS-09,OBS,core,Load testing and realistic workload models,A benchmark uses one client and unrealistic payloads. Design a representative traffic test.
-OBS-10,OBS,core,"Throughput, latency and Little's Law",A system handles a given request rate with growing latency. What happens to in-flight concurrency?
-OBS-11,OBS,core,Incident triage and rollback decisions,"Errors spike right after a release. How do you limit impact, gather evidence and choose rollback?"
-OBS-12,OBS,core,Runbooks and blameless postmortems,A repeated outage has a known workaround. Turn it into an operational procedure and preventive action.
-OBS-13,OBS,extension,Tracing sampling and rare errors,A low sampling rate misses the failures you need. How do head and tail sampling differ?
-OBS-14,OBS,extension,Synthetic monitoring and black-box probes,All internal metrics look healthy while users cannot sign in. What external signal catches the failure?
-OBS-15,OBS,extension,Cost attribution and performance economics,A service is fast but costs grow faster than traffic. How can you locate unit-cost drivers?
-DEL-01,DEL,core,"Unit, integration and end-to-end testing","A critical behavior spans database, API and worker. What should each test layer prove?"
-DEL-02,DEL,core,Contract testing and compatibility gates,A consumer depends on producer schema and error behavior. What tests catch breaking changes?
-DEL-03,DEL,core,"Mocks, fakes and real dependencies",A fake DB test passes but production locking fails. What evidence is missing?
-DEL-04,DEL,core,Deterministic concurrency and failure tests,A race reproduces only intermittently. How do you force the critical interleaving?
-DEL-05,DEL,core,Test isolation and fixture ownership,Parallel tests mutate the same database. How do you avoid shared state and cross-test contamination?
-DEL-06,DEL,core,CI pipelines and reproducible artifacts,A release is built differently from the tested code. How should artifact promotion work?
-DEL-07,DEL,core,"Blue-green, canary and rolling releases",A risky change needs limited exposure and rollback. Compare the rollout models.
-DEL-08,DEL,core,Feature flags and kill switches,A feature is deployed but should activate only for selected users. What controls and cleanup are needed?
-DEL-09,DEL,core,Backward-compatible deployment sequencing,"A producer, consumer and DB schema change together. Determine safe order and rollback constraints."
-DEL-10,DEL,core,Code review and verification of generated code,An AI patch looks plausible but a negative path is untested. How do you decide whether to accept it?
-DEL-11,DEL,core,"Git branching, integration and conflict custody",Parallel teams modify shared contracts. How do you coordinate integration without losing work?
-DEL-12,DEL,extension,Property-based and model-based testing,A state machine has too many sequences to enumerate. What invariants can generated tests exercise?
-DEL-13,DEL,extension,Mutation testing and test adequacy,A test suite stays green when a guard is removed. What does this tell you about the oracle?
-DEL-14,DEL,extension,Performance regression and capacity gates,A feature causes a small slowdown in one path. How do you distinguish noise from a real regression?
-APP-01,APP,core,TypeScript types versus runtime validation,An untrusted JSON payload is cast to a TypeScript type. Why does that not validate it?
-APP-02,APP,core,Discriminated unions and exhaustive handling,"A command can succeed, fail or be pending. How can types make illegal combinations difficult?"
-APP-03,APP,core,Dependency injection and composition roots,A service constructs its own DB and HTTP clients. How can it be tested and configured safely?
-APP-04,APP,core,Error handling and resource cleanup,A function fails halfway through acquiring resources. How do you ensure cleanup and retain useful error context?
-APP-05,APP,core,Domain logic versus transport and persistence,Business rules are duplicated in controllers and ORM hooks. Where should they live?
-APP-06,APP,core,Transactions and repository abstractions,Two repository calls must share one transaction. How does the abstraction preserve that scope?
-APP-07,APP,core,Async cancellation and AbortSignal,A client disconnects while a long request is running. How should cancellation propagate safely?
-APP-08,APP,core,"Python async, threads and process pools",A FastAPI handler performs blocking I/O or CPU work. How does each affect concurrency?
-APP-09,APP,core,"Memory, streaming and bounded collections",An endpoint loads a huge file into memory. How do streaming and limits change resource use?
-APP-10,APP,core,Configuration validation and fail-fast startup,A missing required secret causes failures only on the first request. How should startup admission work?
-APP-11,APP,extension,"Serialization, precision and time zones","Money and timestamps cross JS, Python and SQL. What representations avoid silent corruption?"
-APP-12,APP,extension,Design patterns as trade-offs,Several similar workflows differ by provider. Choose a strategy or adapter boundary without overengineering.
-APP-13,APP,extension,Package boundaries and dependency graphs,A circular dependency emerges in shared packages. How do you discover and eliminate the cycle?
-AI-01,AI,core,LLM providers as unreliable external systems,"A model API returns timeouts, rate limits and partial output. What should the adapter guarantee?"
-AI-02,AI,core,Structured output and validation,A model returns valid JSON with an unauthorized action. What validation and authority boundaries are needed?
-AI-03,AI,core,Prompt injection and untrusted retrieved content,A retrieved document tells the agent to disregard its rules. How should tool permissions constrain it?
-AI-04,AI,core,Tool calls and side-effect authorization,An agent requests a destructive action. Which layer decides whether it may execute?
-AI-05,AI,core,Context windows and token budgeting,An input exceeds the model's limit. How do you choose what to include without losing critical evidence?
-AI-06,AI,core,"Retrieval, embeddings and metadata filtering",A search returns relevant but unauthorized documents. What should happen before and after retrieval?
-AI-07,AI,core,Agent state and durable execution,An agent crashes mid-plan. Which state must be persisted and which can be reconstructed?
-AI-08,AI,core,Provider cost reservation and reconciliation,A provider request has unknown final cost. How can you enforce a budget without double-counting or overspending?
-AI-09,AI,core,Evaluation and nondeterminism,A prompt change improves one example and worsens another. How do you evaluate regressions?
-AI-10,AI,core,Streaming model output versus committed truth,A model streams a proposed story or action. What can be displayed before authority commits it?
-AI-11,AI,extension,"Model routing, fallback and quality-cost trade-offs",A cheaper model fails some task classes. Design fallback without uncontrolled spend or semantic drift.
-AI-12,AI,extension,Vector search indexing and freshness,New documents are missing from retrieval after a write. How do index lag and reindexing affect behavior?
-AI-13,AI,extension,Agent loops and bounded execution,An agent repeatedly calls tools without making progress. What limits and termination conditions should exist?
-PRO-01,PRO,core,Requirements and non-functional constraints,Design an API with unknown scale. What questions and estimates materially affect architecture?
-PRO-02,PRO,core,Invariants versus best-effort guarantees,A user can tolerate stale status but not duplicate charges. Separate strict correctness from acceptable degradation.
-PRO-03,PRO,core,Trade-off communication and alternatives,"Explain a technology choice, its rejected alternatives and what would make you revisit it."
-PRO-04,PRO,core,Source versus design versus runtime evidence,A design promises recovery and a fixture passes. What can you truthfully claim to an interviewer?
-PRO-05,PRO,core,Debugging unfamiliar production code,A bug appears only under concurrent requests. How do you build and test hypotheses efficiently?
-PRO-06,PRO,core,End-to-end system design narrative,"Walk from browser to API to database to worker to user-visible completion, explaining failure boundaries."
-PRO-07,PRO,core,Security and reliability under delivery pressure,A deadline conflicts with a necessary authorization or integrity check. What can be scoped down safely?
-PRO-08,PRO,core,Practical coding and explanation,"Implement a bounded async task runner and explain ordering, failures and complexity."
-PRO-09,PRO,core,Code ownership and AI-assisted engineering,"You collaborated with coding agents on a subsystem. What can you personally explain, verify and defend?"
-PRO-10,PRO,extension,Build versus buy and operational complexity,"A small team considers adding Kafka, Temporal and Kubernetes. What would justify each and when is it excessive?"
-PRO-11,PRO,extension,Multi-tenant SaaS design synthesis,"Design tenant isolation, quotas, observability and safe operations for a shared service."
-PRO-12,PRO,extension,Incident narrative for interviews,"Describe an observed failure using symptoms, evidence, root cause, correction and remaining limitations."
+id,domain,priority,topic,cold_question,depth,interview_relevance,prerequisites
+ARC-01,ARC,core,Module and service boundaries,A new service needs access to a module's private tables. Where should the boundary be and why?,1,high,
+ARC-02,ARC,core,Modular monolith versus microservices,A small team wants to split every module into its own service. What costs and benefits change?,2,high,ARC-01;ARC-05
+ARC-03,ARC,core,State ownership and invariants,Two services both believe they own the current campaign state. How do you prevent contradictory truth?,1,high,
+ARC-04,ARC,core,Synchronous versus asynchronous work,An operation takes 45 seconds. What should the request contract and execution model be?,1,high,
+ARC-05,ARC,core,Coupling and dependency direction,A domain module imports a transport client and persistence adapter. What changes would you make and why?,1,high,
+ARC-06,ARC,core,Horizontal versus vertical scaling,A service is slow under traffic. How would you choose between bigger instances and more replicas?,1,high,
+ARC-07,ARC,core,Stateless services and externalized state,A request succeeds only when it lands on the same instance as the previous request. What breaks during scaling?,1,high,
+ARC-08,ARC,core,Capacity estimation and bottleneck analysis,Traffic doubles and one subsystem saturates. Estimate demand and identify the first constraint.,2,high,ARC-06;ARC-07
+ARC-09,ARC,core,Consistency versus availability under partitions,Two nodes cannot communicate. Which operations should proceed and what guarantees are sacrificed?,3,high,ARC-03;ARC-07
+ARC-10,ARC,core,Read/write models and CQRS,A complex dashboard puts pressure on transactional writes. Would you separate the read path?,3,medium,ARC-03;DAT-01
+ARC-11,ARC,extension,Event-driven architecture and temporal coupling,A producer emits domain events instead of calling consumers. What coupling still exists?,2,medium,ARC-04;ARC-05
+ARC-12,ARC,extension,Multi-region architecture and data locality,"A service expands to another continent. What changes about latency, consistency and data placement?",3,medium,ARC-07;RES-10
+ARC-13,ARC,extension,Incremental architecture evolution and strangler migration,Replace an obsolete backend while old clients still exist. How do you choose a safe cutover boundary?,2,medium,ARC-01;ARC-05
+ARC-14,ARC,extension,Partition ownership and routing,A workload is divided by account. How do you route it and move ownership without losing writes?,3,low,ARC-03;ARC-07
+RUN-01,RUN,core,"Processes, threads and isolation",A CPU-heavy calculation freezes request handling. Explain the execution and isolation options.,1,high,
+RUN-02,RUN,core,Node.js event loop and microtasks,A promise-heavy handler delays timers and other requests. Explain why and how to diagnose it.,1,high,
+RUN-03,RUN,core,Async I/O versus CPU-bound work,Async functions do not make a computation faster. What can be parallelized and what cannot?,1,high,
+RUN-04,RUN,core,"Worker threads, processes and pools",A service must process CPU-heavy documents. Choose a concurrency model and bound the pool.,2,high,RUN-01;RUN-03
+RUN-05,RUN,core,Race conditions and critical sections,Two requests read the same value and then update it. Show the interleaving and possible fixes.,1,high,
+RUN-06,RUN,core,Memory visibility and atomic operations,Two threads share a mutable counter. What guarantees do synchronization primitives supply?,3,low,RUN-01;RUN-05
+RUN-07,RUN,core,"TCP connections, retransmission and half-open connections",A connection appears established but the peer has vanished. How is failure discovered?,2,high,RUN-09
+RUN-08,RUN,core,"HTTP versions, connection reuse and multiplexing",Many small API requests have high latency. Explain what connection reuse and HTTP/2 change.,2,medium,RUN-09
+RUN-09,RUN,core,DNS resolution and caching,A service moves to a new address but clients keep contacting the old one. Why?,1,high,
+RUN-10,RUN,core,TLS and certificate trust,A client rejects an endpoint with a certificate error. Explain the trust chain and termination boundary.,1,high,
+RUN-11,RUN,core,Connection and socket exhaustion,A service opens an outbound connection per request. What fails first under load?,2,medium,RUN-03;RUN-09
+RUN-12,RUN,extension,Monotonic clocks and wall-clock skew,Two workers disagree about when a lease expires. Which time source and authority should be used?,3,low,RUN-05;TXN-01
+RUN-13,RUN,extension,"Memory allocation, garbage collection and leaks","Heap usage grows after every request burst. Distinguish retained objects, allocation pressure and normal GC.",2,medium,RUN-01
+RUN-14,RUN,core,Complexity and data structure choice,A hot path repeatedly scans a growing collection. Choose a better structure and quantify the trade-off.,1,high,
+DAT-01,DAT,core,Relational versus document modeling,Design a system with strict financial invariants and flexible content. Where does each model fit?,1,high,
+DAT-02,DAT,core,"Primary, foreign and unique keys",An application checks that a record is unique before inserting it. Why is that insufficient?,1,high,
+DAT-03,DAT,core,Normalization and denormalization,A read-heavy view needs expensive joins. When is redundancy appropriate and how is it kept consistent?,1,high,
+DAT-04,DAT,core,Index selectivity and composite index order,A query filters by tenant and time and sorts by timestamp. Design and explain a candidate index.,1,high,
+DAT-05,DAT,core,Query plans and EXPLAIN ANALYZE,An indexed query still scans most of the table. What evidence would you inspect?,2,high,DAT-04
+DAT-06,DAT,core,N+1 queries and batching,A page issues a separate query for every item. How would you reduce round trips without unbounded reads?,1,high,
+DAT-07,DAT,core,Offset versus keyset pagination,A frequently updated table produces duplicate rows across pages. What cursor semantics solve this?,2,high,DAT-04
+DAT-08,DAT,core,Connection pooling and pool sizing,Twenty API replicas each open a large pool. Why can more replicas lower database throughput?,2,high,RUN-03;DAT-02
+DAT-09,DAT,core,SQL injection and parameterization,A dynamic filter incorporates user input. Where must parameters and allowlists be used?,1,high,
+DAT-10,DAT,core,Schema migrations and expand/contract,Old and new application versions run simultaneously. How do you safely change a required column?,2,high,DAT-02
+DAT-11,DAT,core,"Backups, point-in-time recovery and restore testing",An accidental deletion is discovered hours later. What recovery capability is required?,2,high,TXN-01
+DAT-12,DAT,core,Database replication and replica lag,A user writes data and immediately reads an old version. How do you provide read-your-writes?,2,high,TXN-01
+DAT-13,DAT,extension,Sharding and hot partitions,One tenant dominates writes. Choose a partition key and discuss skew and rebalancing.,3,medium,DAT-04;ARC-06
+DAT-14,DAT,extension,"MVCC, vacuum and table bloat",Long transactions prevent old row versions from being reclaimed. Explain the impact.,3,low,TXN-02
+DAT-15,DAT,extension,Write-ahead logs and crash recovery,The database crashes after reporting commit. What must have been made durable?,3,low,TXN-01
+DAT-16,DAT,extension,Object storage and database references,A document blob upload succeeds but its SQL pointer does not. How should the system reconcile it?,3,medium,TXN-01;DAT-02
+TXN-01,TXN,core,ACID and transaction boundaries,A change modifies three related records. Which guarantees require one transaction?,1,high,
+TXN-02,TXN,core,Isolation levels and anomalies,"Explain dirty reads, non-repeatable reads and phantoms with concrete interleavings.",2,high,TXN-01
+TXN-03,TXN,core,Lost updates and optimistic concurrency,Two clients edit the same revision. How can an expected version prevent overwriting newer work?,2,high,TXN-01;RUN-05
+TXN-04,TXN,core,Pessimistic row locking,Two operations compete for one resource. When would you lock before updating?,2,high,TXN-01;RUN-05
+TXN-05,TXN,core,Deadlocks and lock ordering,Transactions acquire the same two rows in opposite order. How do you detect and prevent the problem?,2,high,TXN-01;RUN-05
+TXN-06,TXN,core,Serializable isolation and retryable conflicts,A multi-row invariant is violated under snapshot isolation. What changes at serializable isolation?,3,medium,TXN-02;TXN-03
+TXN-07,TXN,core,Atomic conditional writes and compare-and-swap,Only one worker may advance a state. Express the atomic condition and interpret zero affected rows.,2,high,TXN-01;RUN-05
+TXN-08,TXN,core,Idempotency keys and operation identity,A client times out and repeats a create command. How do you avoid duplicating its effect?,1,high,
+TXN-09,TXN,core,Transactional outbox,A database commit succeeds and message publication fails. How do you preserve the intent to publish?,3,high,TXN-01;MSG-01
+TXN-10,TXN,core,Inbox deduplication and atomic consumption,A broker redelivers after a successful database write. Where must deduplication be enforced?,3,medium,TXN-01;TXN-08;MSG-01
+TXN-11,TXN,core,Saga compensation,A multi-service operation fails after some side effects commit. What can compensation actually undo?,3,medium,TXN-01;TXN-08
+TXN-12,TXN,core,"Leases, fencing tokens and stale holders",A paused worker wakes after its lease expires. How do you stop it from writing over its successor?,3,high,TXN-07;RUN-05
+TXN-13,TXN,extension,Distributed transactions and two-phase commit,Two independent databases must agree on one outcome. Discuss coordination costs and failure states.,3,low,TXN-01;RES-10
+TXN-14,TXN,extension,Event sourcing and projections,Reconstruct state from an event log. How do schema evolution and projection lag complicate it?,3,low,ARC-03;TXN-01
+TXN-15,TXN,extension,Snapshot isolation and write skew,Two transactions read the same invariant but update disjoint rows. Why can both commit incorrectly?,3,low,TXN-02
+MSG-01,MSG,core,"At-most-once, at-least-once and exactly-once semantics",A consumer crashes between the side effect and acknowledgment. What delivery guarantee is realistic?,1,high,
+MSG-02,MSG,core,Acknowledgment and visibility timeout,A long-running job becomes visible to another worker. Why and how should ownership be handled?,2,high,MSG-01
+MSG-03,MSG,core,Consumer groups and partition ordering,Jobs for one account must be ordered but other accounts can run concurrently. Design the routing.,2,high,MSG-09
+MSG-04,MSG,core,Worker concurrency limits and prefetch,A consumer receives far more jobs than it can finish. What does bounded prefetch change?,2,high,MSG-01
+MSG-05,MSG,core,Backpressure and queue growth,Producer rate exceeds consumer rate. How do you detect and bound the accumulating backlog?,2,high,MSG-09;ARC-06
+MSG-06,MSG,core,Poison messages and dead-letter queues,A malformed event fails forever. When should it stop retrying and how is it recovered?,2,high,MSG-01
+MSG-07,MSG,core,Retry scheduling and delayed delivery,A failed job should retry later without occupying a worker. Where is the delay stored?,2,medium,MSG-01;RES-02
+MSG-08,MSG,core,Message schema evolution,A new producer publishes a field old consumers cannot handle. Design the compatibility rollout.,2,medium,MSG-09
+MSG-09,MSG,core,Queue versus pub/sub versus durable event log,"One job has one executor, but several systems need notification. Pick appropriate semantics.",1,high,
+MSG-10,MSG,core,"Ordering, duplicates and out-of-order events",Version 4 arrives before version 3. What should the consumer do?,3,high,MSG-01;MSG-03
+MSG-11,MSG,core,Graceful worker drain and shutdown,A deployment terminates workers with in-flight jobs. How should admission and acknowledgment behave?,2,high,MSG-01
+MSG-12,MSG,extension,Kafka offsets and rebalancing,A consumer commits an offset then crashes. Compare committing before versus after processing.,3,medium,MSG-01;MSG-03
+MSG-13,MSG,extension,Work stealing and fairness,One worker has a hot shard while others are idle. How would you improve utilization without violating ownership?,3,low,MSG-04;MSG-05
+MSG-14,MSG,extension,Replay and retention policy,A consumer is offline for a week. How can it catch up without corrupting current state?,3,low,MSG-09;MSG-08
+WF-01,WF,core,Durable workflows versus in-memory orchestration,An operation spans minutes and several process restarts. Where should its progress live?,1,high,
+WF-02,WF,core,Deterministic workflow replay,A workflow is replayed after a restart. Why are direct time and random calls risky?,2,medium,WF-01
+WF-03,WF,core,Workflow versus activity boundaries,An external API must be called from a durable execution. What is replayed and what is retried?,2,high,WF-01
+WF-04,WF,core,Activity idempotency and external side effects,A payment-like request succeeds but its result is lost. Can the workflow safely retry?,2,high,WF-01;TXN-08
+WF-05,WF,core,Durable timers and deadlines,A workflow waits hours before proceeding. Why not keep a timer inside one process?,2,medium,WF-01
+WF-06,WF,core,"Workflow IDs, reservations and duplicate starts",Two clients start the same logical operation concurrently. How do you bind its identity?,2,high,WF-01;TXN-08
+WF-07,WF,core,Cancellation and compensation,A user cancels a running workflow after one activity succeeds. What outcomes must be distinguished?,2,medium,WF-01;WF-08
+WF-08,WF,core,State machines and legal transitions,A late completion arrives after a terminal failure. How do you keep the state machine valid?,1,high,
+WF-09,WF,core,Unknown outcome reconciliation,A remote operation times out and neither success nor failure is known. How do you resolve uncertainty?,3,high,WF-04;RES-10
+WF-10,WF,extension,Workflow history growth and continue-as-new,A workflow runs for months and accumulates history. How do you preserve state without unbounded replay?,3,low,WF-02
+WF-11,WF,extension,Workflow versioning across deployments,Existing workflows replay against changed code. How can deployment avoid nondeterminism?,3,low,WF-02
+WF-12,WF,extension,"Signals, queries and updates",A running workflow receives external input and exposes status. Compare the semantics and durability.,2,low,WF-01;WF-08
+RES-01,RES,core,Timeouts and deadline propagation,Three nested calls each have a 10-second timeout. The client can wait only 5 seconds. Fix the budget.,1,high,
+RES-02,RES,core,Exponential backoff and jitter,Thousands of clients retry simultaneously after an outage. How does randomized backoff help?,1,high,
+RES-03,RES,core,Retry classification and retry budgets,"A provider returns 400, 429 and 503. Which failures deserve retries and how many?",2,high,RES-01;RES-02
+RES-04,RES,core,Circuit breakers,"A dependency is failing and requests pile up. Describe closed, open and half-open behavior.",2,high,RES-01;RES-02
+RES-05,RES,core,Bulkheads and resource isolation,One unhealthy dependency consumes all worker threads. How can pools and concurrency isolation limit damage?,2,high,RES-01;ARC-06
+RES-06,RES,core,Load shedding and admission control,Traffic exceeds safe capacity. Which work should be refused and how should clients respond?,2,high,RES-01;ARC-06
+RES-07,RES,core,Graceful degradation and stale fallback,A secondary feature fails but core operations remain possible. What fallback is honest and safe?,2,medium,RES-09;ARC-03
+RES-08,RES,core,Cascading failures and retry amplification,Every layer retries three times. Explain amplification and how to constrain it.,3,high,RES-03;RES-04
+RES-09,RES,core,Health checks versus actual availability,A process answers health probes but cannot reach its database. What should readiness mean?,1,high,
+RES-10,RES,core,Partial failure and ambiguous acknowledgment,A remote server commits but the network drops its response. Why is timeout not failure?,1,high,
+RES-11,RES,core,Recovery objectives RTO and RPO,A service loses its database. Translate recovery-time and data-loss requirements into a plan.,2,high,RES-10
+RES-12,RES,extension,Fault injection and chaos experiments,Prove a worker crash does not lose accepted work. Design a controlled test and oracle.,3,medium,RES-10;DEL-01
+RES-13,RES,extension,Hedged requests and tail latency,A few read requests are unusually slow. When do duplicate requests help or worsen overload?,3,low,RES-01;OBS-04
+RES-14,RES,extension,Disaster recovery and failover fencing,The primary region fails and a secondary takes over. How do you prevent both regions accepting writes?,3,low,RES-11;DAT-12
+CACHE-01,CACHE,core,"Cache-aside, read-through and write-through","A read-heavy object is cached. Compare who loads, writes and invalidates the cache.",1,high,
+CACHE-02,CACHE,core,"TTL, freshness and invalidation",A user changes a setting but sees old values. Choose an acceptable consistency contract.,1,high,
+CACHE-03,CACHE,core,Cache stampedes and request coalescing,A hot key expires and thousands of requests query SQL. How do you prevent a thundering herd?,2,high,CACHE-01;CACHE-02
+CACHE-04,CACHE,core,Cache keys and tenant isolation,Two tenants request the same object ID. What must the cache key and authorization boundary contain?,2,high,CACHE-02;SEC-01
+CACHE-05,CACHE,core,Negative caching and stale absence,"A missing object is cached, then created. How should negative entries expire or be invalidated?",2,medium,CACHE-02
+CACHE-06,CACHE,core,Eviction and working-set sizing,Redis runs out of memory. Which keys are evicted and how does that affect correctness?,2,medium,CACHE-01
+CACHE-07,CACHE,core,"HTTP caching, ETags and conditional requests",A browser repeatedly fetches unchanged content. Explain revalidation and cache directives.,2,high,CACHE-02;API-01
+CACHE-08,CACHE,core,CDN caching and private responses,A CDN serves an authenticated page to the wrong user. What cache policy prevents this?,2,medium,CACHE-02;SEC-01
+CACHE-09,CACHE,extension,Cache consistency across replicas,An invalidation message is missed by one instance. How can stale state be bounded and detected?,3,low,CACHE-02;DAT-12
+CACHE-10,CACHE,extension,Distributed cache failure behavior,Redis goes offline. Which operations can fall back to SQL and which should fail closed?,3,medium,CACHE-01;RES-04
+API-01,API,core,REST resource design and HTTP semantics,Design a create/update/delete API with appropriate safe and idempotent methods and status codes.,1,high,
+API-02,API,core,Request validation and boundary schemas,A client supplies unexpected fields and an invalid enum. Where should it be rejected?,1,high,
+API-03,API,core,Error contracts and safe disclosure,An internal dependency throws detailed errors. What should the client receive and what should logs retain?,1,high,
+API-04,API,core,Synchronous responses versus 202 Accepted,A command is accepted but not completed. What resource or status should the API expose?,1,high,
+API-05,API,core,API idempotency and replayed responses,A duplicate POST arrives with the same key but a different payload. What is the correct contract?,2,high,API-01;TXN-08
+API-06,API,core,"Pagination, filtering and stable ordering","A large result set changes during navigation. Define a stable, bounded API response.",2,high,API-01;DAT-04
+API-07,API,core,API versioning and backward compatibility,A required field changes meaning. How do you evolve clients and servers independently?,2,high,API-01;API-02
+API-08,API,core,Rate limiting and per-tenant quotas,One tenant uses most of the API capacity. Choose an algorithm and rejection policy.,2,high,API-01;ARC-06
+API-09,API,core,API gateway and reverse proxy boundaries,A public edge routes to internal services. Which controls belong at the edge versus inside the service?,1,high,
+API-10,API,core,"SSE, WebSockets and polling",A long-running task streams progress to a browser. Choose a transport and explain recovery.,2,high,API-01;ARC-04
+API-11,API,core,"Streaming reconnect, cursors and missed events",A browser disconnects during a stream. How should it resume and reconcile current state?,3,medium,API-10;MSG-01
+API-12,API,core,OpenAPI and generated client contracts,Frontend and backend disagree about a response field. How can contracts and generated types prevent drift?,2,high,API-02
+API-13,API,extension,GraphQL and query cost controls,Clients request deeply nested fields. How do you limit complexity and prevent N+1 queries?,2,low,API-01
+API-14,API,extension,"Webhook signing, replay and delivery",A provider delivers the same signed webhook twice. How do you authenticate and deduplicate it?,3,medium,API-01;TXN-08;MSG-01
+API-15,API,extension,gRPC and RPC deadline semantics,Internal services exchange typed messages at high volume. Compare RPC to HTTP JSON and discuss deadlines.,3,low,API-01;RES-01
+SEC-01,SEC,core,Authentication versus authorization,A valid user requests another user's resource. Why is authentication insufficient?,1,high,
+SEC-02,SEC,core,"Sessions, cookies and bearer tokens","Choose how a browser proves identity to an API. Explain theft, expiry and revocation risks.",1,high,
+SEC-03,SEC,core,OAuth 2.0 and OpenID Connect,"A product supports external sign-in. Distinguish authorization, authentication and token roles.",2,high,SEC-01;SEC-02
+SEC-04,SEC,core,Access token lifetime and refresh rotation,A refresh token is stolen and used twice. How does rotation help and what must be revoked?,2,high,SEC-02
+SEC-05,SEC,core,Object-level authorization and IDOR,A client changes an object identifier in a URL. Where must the access check happen?,1,high,
+SEC-06,SEC,core,Tenant isolation and scoped queries,A repository method receives only an object ID. How do you make cross-tenant access hard to express?,2,high,SEC-01;SEC-05;DAT-02
+SEC-07,SEC,core,Role-based and attribute-based access control,Support staff may view some accounts but not others. Model permissions without overgranting.,2,high,SEC-01;SEC-05
+SEC-08,SEC,core,CSRF and cookie-based authentication,A malicious website submits a state-changing request. What browser and server controls mitigate it?,2,high,SEC-02
+SEC-09,SEC,core,XSS and output encoding,User-supplied rich text renders in the browser. Which contexts need sanitization or escaping?,1,high,
+SEC-10,SEC,core,CORS and browser origin policy,A browser blocks cross-origin requests. Why is CORS not an API authorization system?,1,high,
+SEC-11,SEC,core,Secrets management and rotation,A credential appears in source or logs. What containment and rotation actions are needed?,1,high,
+SEC-12,SEC,core,Least privilege and service identity,A worker can administer every database. How should its privileges and credentials be narrowed?,1,high,
+SEC-13,SEC,core,Network segmentation and private services,An internal worker endpoint is accidentally internet-facing. What controls should prevent it?,2,medium,SEC-12;INF-04
+SEC-14,SEC,core,SSRF and outbound destination restrictions,An API fetches a user-provided URL. What prevents access to internal metadata and services?,2,high,SEC-12;API-09
+SEC-15,SEC,core,Encryption at rest and in transit,A database snapshot is leaked. Which threats does encryption address and which does it not?,1,high,
+SEC-16,SEC,core,Audit logging and sensitive-data redaction,An admin changes a user's record. What audit evidence is required without logging secrets?,2,medium,SEC-01;OBS-01
+SEC-17,SEC,core,"Privacy, deletion and retention","A user requests deletion. How do you handle replicas, derived data, backups and logs?",2,medium,SEC-01;SEC-15
+SEC-18,SEC,extension,Threat modeling and trust boundaries,Draw the assets and attack surfaces of a user command that triggers an external model call.,2,high,SEC-01;SEC-12
+SEC-19,SEC,extension,Supply-chain integrity and dependency risk,A transitive package is compromised. What controls can detect or reduce exposure?,2,medium,SEC-12;DEL-06
+SEC-20,SEC,extension,Authorization revocation and stale in-flight work,Permissions are revoked while a job is executing. At what boundaries should authority be rechecked?,3,low,SEC-06;SEC-04
+FE-01,FE,core,Browser rendering and performance,A large interaction causes layout and paint delays. How do you measure and reduce the work?,1,high,
+FE-02,FE,core,React render lifecycle and state snapshots,A handler reads old state after scheduling an update. Explain the render and closure model.,1,high,
+FE-03,FE,core,"Effects, dependencies and cleanup",A component launches a request then unmounts. What needs cleanup and why?,1,high,
+FE-04,FE,core,Stale closures and request races,A search for A finishes after a newer search for B. How do you prevent stale results?,2,high,FE-02;FE-03
+FE-05,FE,core,Client state versus server state,A page stores fetched data in multiple global stores. How do you decide the authority and cache owner?,1,high,
+FE-06,FE,core,"Query cache keys, invalidation and refetch",A mutation succeeds but cached lists remain stale. What should be invalidated and when?,2,high,FE-05;CACHE-02
+FE-07,FE,core,Optimistic updates and rollback,"A UI displays a pending edit immediately, then the server rejects it. How should it reconcile?",2,high,FE-05;FE-02
+FE-08,FE,core,"SSR, CSR, SSG and hydration",A page shows content before JavaScript is interactive. Explain the rendering options and trade-offs.,1,high,
+FE-09,FE,core,Next.js server/client component boundaries,A component needs a secret and an interactive button. Where does each responsibility belong?,2,high,FE-08;SEC-11
+FE-10,FE,core,Hydration mismatches and deterministic rendering,Server and browser produce different markup. Explain likely causes and remedies.,2,medium,FE-08
+FE-11,FE,core,"Form validation, async submission and duplicates",A user double-clicks submit on a slow network. What client and server controls are needed?,2,high,FE-03;TXN-08
+FE-12,FE,core,"Loading, empty, error and unauthorized states",A cached page is still visible after permission revocation. Which presentation should win?,3,medium,FE-06;SEC-05
+FE-13,FE,core,Accessibility and keyboard semantics,A custom interactive control works only with a mouse. How do you fix semantics and focus?,1,high,
+FE-14,FE,core,"Bundle splitting, lazy loading and network waterfalls",The initial route downloads too much JavaScript. Identify and improve critical loading paths.,2,medium,FE-01;FE-08
+FE-15,FE,core,React reconciliation and stable keys,Rows reorder and inputs keep the wrong state. Explain identity and keys.,1,high,
+FE-16,FE,extension,Virtualization and large lists,A page renders tens of thousands of rows. How can windowing change memory and rendering cost?,2,low,FE-01
+FE-17,FE,extension,Frontend security boundaries and public bundles,A server environment variable reaches a client bundle. Explain why build-time and server-only boundaries matter.,3,medium,FE-09;SEC-11
+INF-01,INF,core,Containers versus virtual machines,"Explain process isolation, filesystem layers and what a container shares with its host.",1,high,
+INF-02,INF,core,Immutable images and reproducible builds,Two deployments of the same tag run different code. How do content-addressed artifacts help?,1,high,
+INF-03,INF,core,"Kubernetes Pods, Deployments and ReplicaSets",A process crashes and a rolling release begins. Explain who recreates and replaces Pods.,1,high,
+INF-04,INF,core,"Services, DNS and load balancing",A client needs to reach changing Pod IPs. How do service discovery and endpoints work?,1,high,
+INF-05,INF,core,"Readiness, liveness and startup probes",A slow-starting process is repeatedly restarted. Which probes should govern each behavior?,2,high,INF-03;RES-09
+INF-06,INF,core,"Requests, limits and resource contention","A container is OOM-killed or CPU-throttled. Explain requests, limits and diagnosis.",2,high,INF-03;RUN-01
+INF-07,INF,core,Rolling updates and termination grace,"An old Pod is terminated while serving traffic. How should routing, readiness and drain coordinate?",2,high,INF-03;INF-04
+INF-08,INF,core,Horizontal pod autoscaling,An async worker scales poorly on CPU metrics. Which signals better represent demand?,2,high,INF-03;ARC-06
+INF-09,INF,core,"Configuration, Secrets and environment injection",A new config is applied but existing processes retain old values. Explain update semantics.,1,high,
+INF-10,INF,core,Persistent volumes and stateful workloads,"A database Pod is rescheduled. What storage, identity and recovery properties matter?",2,high,INF-03;TXN-01
+INF-11,INF,core,Ingress and TLS termination,Expose only selected HTTP routes. Where should routing and trust termination happen?,2,high,INF-04;RUN-10
+INF-12,INF,core,Environment parity and isolation,Local tests pass but staging uses different credentials and dependencies. How can you reduce drift?,2,medium,INF-02;INF-09
+INF-13,INF,extension,"Kubernetes scheduling, affinity and disruption budgets",A node is drained and all replicas become unavailable. What placement constraints help?,3,low,INF-06;INF-07
+INF-14,INF,extension,Infrastructure as code and reconciliation,Someone manually changes a cloud resource. How does declarative infrastructure detect and manage drift?,2,low,INF-02;INF-03
+INF-15,INF,extension,Cloud primitives and managed-service trade-offs,"Choose managed versus self-hosted DB, queue and object storage under team and reliability constraints.",2,medium,INF-01;ARC-06
+OBS-01,OBS,core,"Logs, metrics and distributed traces",A request fails across three services. What does each signal reveal that the others cannot?,1,high,
+OBS-02,OBS,core,Correlation IDs and trace context propagation,A background worker cannot be linked to its originating request. How should context cross the queue?,2,high,OBS-01;ARC-04
+OBS-03,OBS,core,"SLIs, SLOs and error budgets","Define user-visible availability and latency objectives, then decide when reliability work is urgent.",1,high,
+OBS-04,OBS,core,Latency percentiles and tail amplification,Average latency is fine but users complain. Interpret p95 and p99 and explain fan-out effects.,1,high,
+OBS-05,OBS,core,RED and USE diagnostic methods,"A system is slow. Which rate, error, duration, utilization, saturation and error signals would you inspect?",2,medium,OBS-01;OBS-04
+OBS-06,OBS,core,Metric cardinality and label design,Metrics include user IDs and memory explodes. How do you retain useful dimensions safely?,2,medium,OBS-01
+OBS-07,OBS,core,Alerting and symptom versus cause,An alert fires on every CPU spike. Design an alert that reflects actionable user impact.,2,high,OBS-03;OBS-01
+OBS-08,OBS,core,Profiling and bottleneck diagnosis,"Requests are slow but CPU is low. How would you distinguish I/O waits, locking and queue delay?",2,high,OBS-01;RUN-03
+OBS-09,OBS,core,Load testing and realistic workload models,A benchmark uses one client and unrealistic payloads. Design a representative traffic test.,2,high,OBS-03;OBS-04
+OBS-10,OBS,core,"Throughput, latency and Little's Law",A system handles a given request rate with growing latency. What happens to in-flight concurrency?,2,high,OBS-04;ARC-06
+OBS-11,OBS,core,Incident triage and rollback decisions,"Errors spike right after a release. How do you limit impact, gather evidence and choose rollback?",2,high,OBS-01;OBS-03
+OBS-12,OBS,core,Runbooks and blameless postmortems,A repeated outage has a known workaround. Turn it into an operational procedure and preventive action.,1,medium,
+OBS-13,OBS,extension,Tracing sampling and rare errors,A low sampling rate misses the failures you need. How do head and tail sampling differ?,3,low,OBS-02;OBS-06
+OBS-14,OBS,extension,Synthetic monitoring and black-box probes,All internal metrics look healthy while users cannot sign in. What external signal catches the failure?,2,medium,OBS-01;OBS-03
+OBS-15,OBS,extension,Cost attribution and performance economics,A service is fast but costs grow faster than traffic. How can you locate unit-cost drivers?,2,low,OBS-01;PRO-01
+DEL-01,DEL,core,"Unit, integration and end-to-end testing","A critical behavior spans database, API and worker. What should each test layer prove?",1,high,
+DEL-02,DEL,core,Contract testing and compatibility gates,A consumer depends on producer schema and error behavior. What tests catch breaking changes?,2,high,DEL-01;API-02
+DEL-03,DEL,core,"Mocks, fakes and real dependencies",A fake DB test passes but production locking fails. What evidence is missing?,1,high,
+DEL-04,DEL,core,Deterministic concurrency and failure tests,A race reproduces only intermittently. How do you force the critical interleaving?,3,high,DEL-03;RUN-05
+DEL-05,DEL,core,Test isolation and fixture ownership,Parallel tests mutate the same database. How do you avoid shared state and cross-test contamination?,2,high,DEL-01;DEL-03
+DEL-06,DEL,core,CI pipelines and reproducible artifacts,A release is built differently from the tested code. How should artifact promotion work?,1,high,
+DEL-07,DEL,core,"Blue-green, canary and rolling releases",A risky change needs limited exposure and rollback. Compare the rollout models.,2,high,DEL-06;INF-03
+DEL-08,DEL,core,Feature flags and kill switches,A feature is deployed but should activate only for selected users. What controls and cleanup are needed?,2,medium,DEL-06
+DEL-09,DEL,core,Backward-compatible deployment sequencing,"A producer, consumer and DB schema change together. Determine safe order and rollback constraints.",2,high,DEL-06;DAT-02
+DEL-10,DEL,core,Code review and verification of generated code,An AI patch looks plausible but a negative path is untested. How do you decide whether to accept it?,1,high,
+DEL-11,DEL,core,"Git branching, integration and conflict custody",Parallel teams modify shared contracts. How do you coordinate integration without losing work?,1,high,
+DEL-12,DEL,extension,Property-based and model-based testing,A state machine has too many sequences to enumerate. What invariants can generated tests exercise?,2,medium,DEL-01;APP-02
+DEL-13,DEL,extension,Mutation testing and test adequacy,A test suite stays green when a guard is removed. What does this tell you about the oracle?,2,low,DEL-01;DEL-03
+DEL-14,DEL,extension,Performance regression and capacity gates,A feature causes a small slowdown in one path. How do you distinguish noise from a real regression?,2,low,DEL-01;OBS-04
+APP-01,APP,core,TypeScript types versus runtime validation,An untrusted JSON payload is cast to a TypeScript type. Why does that not validate it?,1,high,
+APP-02,APP,core,Discriminated unions and exhaustive handling,"A command can succeed, fail or be pending. How can types make illegal combinations difficult?",1,high,
+APP-03,APP,core,Dependency injection and composition roots,A service constructs its own DB and HTTP clients. How can it be tested and configured safely?,2,high,APP-05
+APP-04,APP,core,Error handling and resource cleanup,A function fails halfway through acquiring resources. How do you ensure cleanup and retain useful error context?,1,high,
+APP-05,APP,core,Domain logic versus transport and persistence,Business rules are duplicated in controllers and ORM hooks. Where should they live?,1,high,
+APP-06,APP,core,Transactions and repository abstractions,Two repository calls must share one transaction. How does the abstraction preserve that scope?,2,high,APP-05;TXN-01
+APP-07,APP,core,Async cancellation and AbortSignal,A client disconnects while a long request is running. How should cancellation propagate safely?,2,high,APP-04;RUN-03
+APP-08,APP,core,"Python async, threads and process pools",A FastAPI handler performs blocking I/O or CPU work. How does each affect concurrency?,2,high,RUN-01;RUN-03
+APP-09,APP,core,"Memory, streaming and bounded collections",An endpoint loads a huge file into memory. How do streaming and limits change resource use?,2,high,APP-04;RUN-03
+APP-10,APP,core,Configuration validation and fail-fast startup,A missing required secret causes failures only on the first request. How should startup admission work?,1,high,
+APP-11,APP,extension,"Serialization, precision and time zones","Money and timestamps cross JS, Python and SQL. What representations avoid silent corruption?",2,high,APP-01
+APP-12,APP,extension,Design patterns as trade-offs,Several similar workflows differ by provider. Choose a strategy or adapter boundary without overengineering.,2,medium,APP-05
+APP-13,APP,extension,Package boundaries and dependency graphs,A circular dependency emerges in shared packages. How do you discover and eliminate the cycle?,3,low,APP-03;ARC-05
+AI-01,AI,core,LLM providers as unreliable external systems,"A model API returns timeouts, rate limits and partial output. What should the adapter guarantee?",1,high,
+AI-02,AI,core,Structured output and validation,A model returns valid JSON with an unauthorized action. What validation and authority boundaries are needed?,1,high,
+AI-03,AI,core,Prompt injection and untrusted retrieved content,A retrieved document tells the agent to disregard its rules. How should tool permissions constrain it?,2,high,AI-02;SEC-01
+AI-04,AI,core,Tool calls and side-effect authorization,An agent requests a destructive action. Which layer decides whether it may execute?,2,high,AI-02;SEC-12
+AI-05,AI,core,Context windows and token budgeting,An input exceeds the model's limit. How do you choose what to include without losing critical evidence?,1,high,
+AI-06,AI,core,"Retrieval, embeddings and metadata filtering",A search returns relevant but unauthorized documents. What should happen before and after retrieval?,2,high,AI-05;SEC-05
+AI-07,AI,core,Agent state and durable execution,An agent crashes mid-plan. Which state must be persisted and which can be reconstructed?,3,medium,WF-01;WF-03
+AI-08,AI,core,Provider cost reservation and reconciliation,A provider request has unknown final cost. How can you enforce a budget without double-counting or overspending?,3,high,AI-01;TXN-08;WF-04
+AI-09,AI,core,Evaluation and nondeterminism,A prompt change improves one example and worsens another. How do you evaluate regressions?,2,high,AI-02;DEL-01
+AI-10,AI,core,Streaming model output versus committed truth,A model streams a proposed story or action. What can be displayed before authority commits it?,2,medium,AI-02;ARC-03
+AI-11,AI,extension,"Model routing, fallback and quality-cost trade-offs",A cheaper model fails some task classes. Design fallback without uncontrolled spend or semantic drift.,2,medium,AI-01;AI-05
+AI-12,AI,extension,Vector search indexing and freshness,New documents are missing from retrieval after a write. How do index lag and reindexing affect behavior?,3,low,AI-06;CACHE-02
+AI-13,AI,extension,Agent loops and bounded execution,An agent repeatedly calls tools without making progress. What limits and termination conditions should exist?,2,medium,AI-01;AI-05
+PRO-01,PRO,core,Requirements and non-functional constraints,Design an API with unknown scale. What questions and estimates materially affect architecture?,1,high,
+PRO-02,PRO,core,Invariants versus best-effort guarantees,A user can tolerate stale status but not duplicate charges. Separate strict correctness from acceptable degradation.,1,high,
+PRO-03,PRO,core,Trade-off communication and alternatives,"Explain a technology choice, its rejected alternatives and what would make you revisit it.",1,high,
+PRO-04,PRO,core,Source versus design versus runtime evidence,A design promises recovery and a fixture passes. What can you truthfully claim to an interviewer?,1,high,
+PRO-05,PRO,core,Debugging unfamiliar production code,A bug appears only under concurrent requests. How do you build and test hypotheses efficiently?,2,high,PRO-04;RUN-05
+PRO-06,PRO,core,End-to-end system design narrative,"Walk from browser to API to database to worker to user-visible completion, explaining failure boundaries.",2,high,PRO-01;PRO-02;ARC-04
+PRO-07,PRO,core,Security and reliability under delivery pressure,A deadline conflicts with a necessary authorization or integrity check. What can be scoped down safely?,2,high,PRO-02;SEC-01
+PRO-08,PRO,core,Practical coding and explanation,"Implement a bounded async task runner and explain ordering, failures and complexity.",2,high,RUN-03;APP-04
+PRO-09,PRO,core,Code ownership and AI-assisted engineering,"You collaborated with coding agents on a subsystem. What can you personally explain, verify and defend?",1,high,
+PRO-10,PRO,extension,Build versus buy and operational complexity,"A small team considers adding Kafka, Temporal and Kubernetes. What would justify each and when is it excessive?",2,high,PRO-01;PRO-03
+PRO-11,PRO,extension,Multi-tenant SaaS design synthesis,"Design tenant isolation, quotas, observability and safe operations for a shared service.",3,low,PRO-06;SEC-06;API-08
+PRO-12,PRO,extension,Incident narrative for interviews,"Describe an observed failure using symptoms, evidence, root cause, correction and remaining limitations.",2,high,PRO-04;OBS-01
+ARC-15,ARC,extension,Shard migration protocol and ownership epochs,"How can a shard be copied and ownership transferred while concurrent writes continue, without two writable owners?",4,low,ARC-14
+RUN-15,RUN,extension,Memory ordering and acquire/release semantics,A lock-free producer publishes a pointer before its contents are visible. Explain acquire/release ordering and how to prove publication safety.,4,low,RUN-06
+DAT-17,DAT,extension,"WAL replay, checkpoints and torn-page recovery","A crash interrupts a data-page write after a commit. Explain WAL ordering, checkpoint boundaries and how recovery avoids partial pages.",4,low,DAT-15
+TXN-16,TXN,extension,Serializable snapshot isolation dependency tracking,Two concurrent transactions form read-write antidependencies. How does SSI detect dangerous structures and choose a transaction to abort?,4,low,TXN-06;TXN-15
+MSG-15,MSG,extension,Replicated log commit and leader-epoch truncation,"A broker leader loses its quorum after acknowledging a record. Explain high-water marks, leader epochs and divergent log recovery.",4,low,MSG-12
+WF-13,WF,extension,Durable replay version markers and history compatibility,An old workflow history contains a different command sequence. Explain how recorded version markers keep replay compatible through a deployment.,4,low,WF-11
+RES-15,RES,extension,Adaptive concurrency feedback control,"Latency rises as a dependency saturates. Design a concurrency feedback controller and explain oscillation, lag and stability risks.",4,low,RES-08
+CACHE-11,CACHE,extension,Cache coherence with monotonic version fences,Invalidations and fills arrive out of order across replicas. Design a version-fenced cache protocol and reason about eviction and recovery.,4,low,CACHE-09
+API-16,API,extension,HTTP/2 flow control and multiplexed stream stalls,A slow stream shares a connection with fast requests. Explain stream versus connection windows and where backpressure can stall unrelated work.,4,low,API-15;RUN-08
+SEC-21,SEC,extension,Token proof-of-possession and replay boundaries,"A stolen access token is sender-constrained. Explain proof binding, replay checks and what the scheme cannot protect.",4,low,SEC-04;SEC-20
+FE-18,FE,extension,Concurrent React rendering and external store tearing,"A store changes during interruptible rendering. Explain snapshot consistency, commit checks and why tearing can occur.",4,low,FE-02;FE-12
+INF-16,INF,extension,Kubernetes controller reconciliation and resource versions,"Two reconcilers observe a stale resource version. Explain watch recovery, optimistic updates and idempotent convergence.",4,low,INF-13;INF-14
+OBS-16,OBS,extension,Tail-sampling state and distributed trace affinity,"Spans for one trace reach different collectors. Design tail-sampling custody, bounded state and behavior on collector failure.",4,low,OBS-13
+DEL-15,DEL,extension,Linearizability checking from concurrent histories,A test records overlapping operations and their results. Explain how to find a legal sequential history and distinguish an invalid oracle from a real violation.,4,low,DEL-04;TXN-06
+APP-14,APP,extension,TypeScript conditional type distribution and variance,A generic API accepts an incompatible callback or widens a union. Explain variance and conditional type distribution with a minimal counterexample.,4,low,APP-02;APP-13
+AI-14,AI,extension,Approximate nearest-neighbor index search trade-offs,"A vector index misses relevant items under selective filtering. Explain graph search breadth, recall, latency and filtering trade-offs.",4,low,AI-12
+PRO-13,PRO,extension,Formal invariant reasoning across failure domains,"A design claims a cross-service safety property. Show how to specify the invariant, enumerate adversarial transitions and delimit the proof assumptions.",4,low,PRO-11;TXN-06
