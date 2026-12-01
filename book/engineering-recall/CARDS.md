@@ -10,7 +10,7 @@ Legacy filenames are mapped explicitly; draft, superseded and overview images do
 
 | Depth | Topics with current cards | Catalogue topics |
 | --- | ---: | ---: |
-| L1 | 19 | 78 |
+| L1 | 22 | 78 |
 | L2 | 0 | 120 |
 | L3 | 0 | 45 |
 | L4 | 0 | 17 |
@@ -26,13 +26,13 @@ Legacy filenames are mapped explicitly; draft, superseded and overview images do
 | ARC-06 | Horizontal versus vertical scaling | core | Not yet indexed |
 | ARC-07 | Stateless services and externalized state | core | Not yet indexed |
 | RUN-01 | Processes, threads and isolation | core | [Image](../../study%20pics/RUN-01.png) |
-| RUN-02 | Node.js event loop and microtasks | core | Not yet indexed |
+| RUN-02 | Node.js event loop and microtasks | core | [Part 1/2](../../study%20pics/RUN-02-Part-1.png) · [Part 2/2](../../study%20pics/RUN-02-Part-2.png) |
 | RUN-03 | Async I/O versus CPU-bound work | core | Not yet indexed |
 | RUN-05 | Race conditions and critical sections | core | Not yet indexed |
 | RUN-09 | DNS resolution and caching | core | Not yet indexed |
 | RUN-10 | TLS and certificate trust | core | Not yet indexed |
 | RUN-14 | Complexity and data structure choice | core | Not yet indexed |
-| DAT-01 | Relational versus document modeling | core | Not yet indexed |
+| DAT-01 | Relational versus document modeling | core | [Part 1/2](../../study%20pics/DAT-01-Part-1.png) · [Part 2/2](../../study%20pics/DAT-01-Part-2.png) |
 | DAT-02 | Primary, foreign and unique keys | core | Not yet indexed |
 | DAT-03 | Normalization and denormalization | core | Not yet indexed |
 | DAT-04 | Index selectivity and composite index order | core | [Part 1/2](../../study%20pics/DAT-04-1.png) · [Part 2/2](../../study%20pics/DAT-04-2.png) |
@@ -55,8 +55,8 @@ Legacy filenames are mapped explicitly; draft, superseded and overview images do
 | API-03 | Error contracts and safe disclosure | core | Not yet indexed |
 | API-04 | Synchronous responses versus 202 Accepted | core | Not yet indexed |
 | API-09 | API gateway and reverse proxy boundaries | core | Not yet indexed |
-| SEC-01 | Authentication versus authorization | core | [Image](../../study%20pics/SECURITY-01.png) |
-| SEC-02 | Sessions, cookies and bearer tokens | core | Not yet indexed |
+| SEC-01 | Authentication versus authorization | core | [Part 1/2](../../study%20pics/SEC-01-Part-1.png) · [Part 2/2](../../study%20pics/SEC-01-Part-2.png) |
+| SEC-02 | Sessions, cookies and bearer tokens | core | [Part 1/2](../../study%20pics/SEC-02-Part-1.png) · [Part 2/2](../../study%20pics/SEC-02-Part-2.png) |
 | SEC-05 | Object-level authorization and IDOR | core | Not yet indexed |
 | SEC-09 | XSS and output encoding | core | Not yet indexed |
 | SEC-10 | CORS and browser origin policy | core | Not yet indexed |
@@ -303,6 +303,7 @@ Legacy filenames are mapped explicitly; draft, superseded and overview images do
 | [CON-01.png](../../study%20pics/CON-01.png) | draft | RUN-03 | Accidentally generated concurrency/parallelism/asynchrony overview, invalid catalogue heading. Related to RUN-01 and RUN-03; review against actual competency before promotion. No discovery credit for RUN-03. |
 | [DATABASES-01.png](../../study%20pics/DATABASES-01.png) | superseded | DAT-04 | Original general indexes screenshot, superseded by DAT-04 two-part reference; inferred from session history and legacy filename. |
 | [DEV-01.png](../../study%20pics/DEV-01.png) | draft | DEL-06 | Accidentally generated CI/CD overview, invalid catalogue heading. Related to DEL-06; review against actual competency before promotion. No discovery credit for DEL-06. |
+| [SEC-01.png](../../study%20pics/SEC-01.png) | superseded | SEC-01 | Renamed legacy SECURITY-01 screenshot; superseded by SEC-01 two-part reference. |
 
 ## Legacy filename and content notes
 
@@ -310,9 +311,16 @@ Legacy filenames are mapped explicitly; draft, superseded and overview images do
 | --- | --- | --- |
 | [AI-01-Part-1.png](../../study%20pics/AI-01-Part-1.png) | AI-01 | Existing split-card filename; provider reliability edition. |
 | [AI-01-Part-2.png](../../study%20pics/AI-01-Part-2.png) | AI-01 | Existing split-card filename; provider reliability edition. |
+| [DAT-01-Part-1.png](../../study%20pics/DAT-01-Part-1.png) | DAT-01 | Existing split-card filename; relational versus document modeling edition. |
+| [DAT-01-Part-2.png](../../study%20pics/DAT-01-Part-2.png) | DAT-01 | Existing split-card filename; relational versus document modeling edition. |
 | [DAT-04-1.png](../../study%20pics/DAT-04-1.png) | DAT-04 | Existing split-card filename; corrected selectivity/composite-order edition. |
 | [DAT-04-2.png](../../study%20pics/DAT-04-2.png) | DAT-04 | Existing split-card filename; corrected selectivity/composite-order edition. |
 | [FRONTEND-01.png](../../study%20pics/FRONTEND-01.png) | FE-02 | Legacy screenshot filename; canonical React render lifecycle and state snapshots competency. |
-| [SECURITY-01.png](../../study%20pics/SECURITY-01.png) | SEC-01 | Legacy screenshot filename; canonical authentication versus authorization competency. |
+| [RUN-02-Part-1.png](../../study%20pics/RUN-02-Part-1.png) | RUN-02 | Existing split-card filename; Node.js event loop and microtasks edition. |
+| [RUN-02-Part-2.png](../../study%20pics/RUN-02-Part-2.png) | RUN-02 | Existing split-card filename; Node.js event loop and microtasks edition. |
+| [SEC-01-Part-1.png](../../study%20pics/SEC-01-Part-1.png) | SEC-01 | Existing split-card filename; authentication versus authorization edition. |
+| [SEC-01-Part-2.png](../../study%20pics/SEC-01-Part-2.png) | SEC-01 | Existing split-card filename; authentication versus authorization edition. |
+| [SEC-02-Part-1.png](../../study%20pics/SEC-02-Part-1.png) | SEC-02 | Existing split-card filename; sessions cookies and bearer tokens edition. |
+| [SEC-02-Part-2.png](../../study%20pics/SEC-02-Part-2.png) | SEC-02 | Existing split-card filename; sessions cookies and bearer tokens edition. |
 | [TXN-08-01.png](../../study%20pics/TXN-08-01.png) | TXN-08 | Existing split-card filename; corrected idempotency edition. |
 | [TXN-08-2.png](../../study%20pics/TXN-08-2.png) | TXN-08 | Existing split-card filename; corrected atomic deduplication edition. |
