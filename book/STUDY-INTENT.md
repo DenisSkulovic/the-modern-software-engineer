@@ -13,6 +13,8 @@ The listen-first guidance below still applies when the learner chooses passive r
 
 Use the local scheduler when the learner supplies its output or asks to record a real assessment; do not invent or publish personal scores.
 
+For the learner-requested visual warm-up, Engineering Recall also has [Discovery Mode](engineering-recall/README.md#discovery-mode-and-illustrated-reference-cards). Its [card index](engineering-recall/CARDS.md) and independent discovery history track reference material and exposure, not recall mastery. Do not record cold scores for illustrated walkthroughs.
+
 ---
 
 ## Who this is for

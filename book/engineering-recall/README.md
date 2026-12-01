@@ -6,6 +6,27 @@ Active practice for experienced full-stack/backend engineers. This track is sepa
 
 Ask ChatGPT to run Engineering Recall, one topic at a time. Read this protocol and the selected topic in `topics.csv` (including depth and prerequisites), and use `domains.csv` for candidate Offscreen RPG navigation. For source inspection, resolve actual repository, branch and full SHA; read current applicable instructions and follow relevant contract, implementation, tests and proof. Recheck source on every new specimen. Domain routes are orientation links, not assertions that every mechanism is implemented. An absent mechanism is a valid design exercise; do not describe it as working code. No provider calls, deployments, destructive actions or changes to the laboratory are implied by study.
 
+## Discovery Mode and illustrated reference cards
+
+When the learner asks for Discovery Mode, warm-up, visual TLDRs or illustrated cards, use the reference-first mode instead of the cold-recall session below. Read the current canonical `topics.csv`, [visual index](CARDS.md), `cards.csv` and the selected student's [discovery progress](../students/dskul/discovery.md) and [session handoff](../students/dskul/discovery-plan.md). The reference index is shared; discovery history is student-specific. The current checked-in discovery history is intentionally public, limited to dates and canonical topic IDs; never publish cold scores or private notes through this track.
+
+- Prefer unvisited L1 topics across domains before going deeper. For a substantial competency, discuss intuitive diagrams, examples, trade-offs and failure paths before generating the final illustrations. For straightforward material, the learner can request a card directly. Follow actual catalogue scope; defer advanced details to their own competencies. Read source only when requested/needed, and distinguish hypothetical examples from source evidence.
+- Use the exact canonical topic ID and depth in every image header. One topic may have multiple numbered pages; use `TOPIC-ID.png` or `TOPIC-ID-p01.png`, `TOPIC-ID-p02.png`, etc., in [`study pics/`](../../study%20pics/). Use `DOMAIN-OVERVIEW.png` for supplementary domain maps, not new competency IDs. Confirm the rendering matches the intended topic before indexing it; preserve incorrect/superseded images only as clearly classified non-current assets. Existing irregular filenames have explicit migration exceptions; do not introduce new ones.
+- `cards.csv` owns the asset mapping, not the catalogue or assessment ledger. `kind=card` means a current reference with complete numbered parts, not certified correctness or mastery. `overview`, `draft`, `superseded` are excluded from competency card coverage. `topic_id` is canonical except for overview rows (empty); `domain` must match the topic or identify the overview. `part`/`parts` are positive integers for current cards only. `legacy_name=yes` is reserved for the initial migration and requires a note. All PNGs in the image folder must be indexed exactly once. Existing image bytes and names were preserved during bootstrap.
+- Append one `at,topic_id` row to the student's `discovery.csv` only after a genuine first-pass exploration confirmed in the session. A revision, additional image or deeper discussion of the same competency does not create another discovery event. Do not equate image existence with exploration. The first-pass discovery ledger is independent of the private `recall.local.jsonl`, lecture and exam ledgers; no synthetic assessment, confidence, due date or mastery unlock is permitted.
+- After importing pictures or recording discovery, update the manifest/history and regenerate the indexes before committing. Keep the image, metadata and generated links together in the same commit when possible. Use:
+
+```bash
+python3 book/engineering-recall/cards.py render
+python3 book/engineering-recall/cards.py validate
+python3 book/engineering-recall/cards.py status
+python3 -m unittest discover -s book/engineering-recall -p 'test_*.py'
+```
+
+`CARDS.md` and the student's `discovery.md` are generated views. `validate` detects orphan images, invalid topic references, incomplete page sets, duplicate discovery IDs and stale generated indexes. It checks paths and metadata, not visual/technical truth inside pixels. The catalogue's cold-assessment rules and hard gates below remain unchanged. Do not show the reference card before a cold assessment.
+
+## Cold assessment session
+
 ### Approximately 30 minutes per new competency
 
 1. **Cold recall (3–5 min):** ask one scenario question without showing its answer or source. Allow a genuine attempt or an honest “I don't know.” If the seed is familiar, generate a different scenario testing the same competency. Record the quality of the independent attempt, not the quality of subsequent assisted answers.
