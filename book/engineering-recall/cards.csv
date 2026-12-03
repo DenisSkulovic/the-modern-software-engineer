@@ -1,11 +1,16 @@
 path,kind,topic_id,domain,part,parts,legacy_name,note
 study pics/AI-01-Part-1.png,card,AI-01,AI,1,2,yes,Existing split-card filename; provider reliability edition.
 study pics/AI-01-Part-2.png,card,AI-01,AI,2,2,yes,Existing split-card filename; provider reliability edition.
+study pics/AI-02.png,card,AI-02,AI,1,1,no,
 study pics/AI-OVERVIEW.png,overview,,AI,,,no,Supplementary LLM application integration overview. Original embedded AI-01 heading and some cross-references are inaccurate; do not treat as AI-01 or as authoritative catalogue mapping.
 study pics/API-01.png,card,API-01,API,1,1,no,
+study pics/API-04.png,card,API-04,API,1,1,no,
 study pics/APP-01.png,card,APP-01,APP,1,1,no,
+study pics/APP-02.png,card,APP-02,APP,1,1,no,
 study pics/ARC-01.png,card,ARC-01,ARC,1,1,no,
+study pics/ARC-06.png,card,ARC-06,ARC,1,1,no,
 study pics/CACHE-01.png,card,CACHE-01,CACHE,1,1,no,
+study pics/CACHE-02.png,card,CACHE-02,CACHE,1,1,no,
 study pics/CON-01.png,draft,RUN-03,RUN,,,yes,"Accidentally generated concurrency/parallelism/asynchrony overview, invalid catalogue heading. Related to RUN-01 and RUN-03; review against actual competency before promotion. No discovery credit for RUN-03."
 study pics/DAT-01-Part-1.png,card,DAT-01,DAT,1,2,yes,Existing split-card filename; relational versus document modeling edition.
 study pics/DAT-01-Part-2.png,card,DAT-01,DAT,2,2,yes,Existing split-card filename; relational versus document modeling edition.
@@ -13,14 +18,22 @@ study pics/DAT-04-1.png,card,DAT-04,DAT,1,2,yes,Existing split-card filename; co
 study pics/DAT-04-2.png,card,DAT-04,DAT,2,2,yes,Existing split-card filename; corrected selectivity/composite-order edition.
 study pics/DATABASES-01.png,superseded,DAT-04,DAT,,,yes,"Original general indexes screenshot, superseded by DAT-04 two-part reference; inferred from session history and legacy filename."
 study pics/DEL-01.png,card,DEL-01,DEL,1,1,no,
-study pics/DEV-01.png,draft,DEL-06,DEL,,,yes,"Accidentally generated CI/CD overview, invalid catalogue heading. Related to DEL-06; review against actual competency before promotion. No discovery credit for DEL-06."
+study pics/DEL-06.png,card,DEL-06,DEL,1,1,no,
+study pics/DEV-01.png,superseded,DEL-06,DEL,,,yes,"Accidentally generated CI/CD overview with invalid catalogue heading; superseded by DEL-06 reference card. No discovery credit from this draft alone."
+study pics/FE-08-Part-1.png,card,FE-08,FE,1,3,yes,Existing split-card filename; SSR CSR SSG and hydration edition.
+study pics/FE-08-Part-2.png,card,FE-08,FE,2,3,yes,Existing split-card filename; SSR CSR SSG and hydration edition.
+study pics/FE-08-Part-3.png,card,FE-08,FE,3,3,yes,Existing split-card filename; SSR CSR SSG and hydration edition.
 study pics/FRONTEND-01.png,card,FE-02,FE,1,1,yes,Legacy screenshot filename; canonical React render lifecycle and state snapshots competency.
 study pics/INF-01.png,card,INF-01,INF,1,1,no,
+study pics/INF-03-Part-1.png,card,INF-03,INF,1,2,yes,Existing split-card filename; Kubernetes Pods Deployments and ReplicaSets edition.
+study pics/INF-03-Part-2.png,card,INF-03,INF,2,2,yes,Existing split-card filename; Kubernetes Pods Deployments and ReplicaSets edition.
 study pics/MSG-01.png,card,MSG-01,MSG,1,1,no,
 study pics/MSG-09.png,card,MSG-09,MSG,1,1,no,
 study pics/OBS-01.png,card,OBS-01,OBS,1,1,no,
+study pics/OBS-03.png,card,OBS-03,OBS,1,1,no,
 study pics/PRO-01.png,card,PRO-01,PRO,1,1,no,
 study pics/RES-01.png,card,RES-01,RES,1,1,no,
+study pics/RES-02.png,card,RES-02,RES,1,1,no,
 study pics/RUN-01.png,card,RUN-01,RUN,1,1,no,
 study pics/RUN-02-Part-1.png,card,RUN-02,RUN,1,2,yes,Existing split-card filename; Node.js event loop and microtasks edition.
 study pics/RUN-02-Part-2.png,card,RUN-02,RUN,2,2,yes,Existing split-card filename; Node.js event loop and microtasks edition.
@@ -33,3 +46,5 @@ study pics/TXN-01.png,card,TXN-01,TXN,1,1,no,
 study pics/TXN-08-01.png,card,TXN-08,TXN,1,2,yes,Existing split-card filename; corrected idempotency edition.
 study pics/TXN-08-2.png,card,TXN-08,TXN,2,2,yes,Existing split-card filename; corrected atomic deduplication edition.
 study pics/WF-01.png,card,WF-01,WF,1,1,no,
+study pics/WF-08-Part-1.png,card,WF-08,WF,1,2,yes,Existing split-card filename; state machines and legal transitions edition.
+study pics/WF-08-Part-2.png,card,WF-08,WF,2,2,yes,Existing split-card filename; state machines and legal transitions edition.

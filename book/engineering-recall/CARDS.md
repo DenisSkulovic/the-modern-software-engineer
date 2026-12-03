@@ -10,7 +10,7 @@ Legacy filenames are mapped explicitly; draft, superseded and overview images do
 
 | Depth | Topics with current cards | Catalogue topics |
 | --- | ---: | ---: |
-| L1 | 22 | 78 |
+| L1 | 33 | 78 |
 | L2 | 0 | 120 |
 | L3 | 0 | 45 |
 | L4 | 0 | 17 |
@@ -23,7 +23,7 @@ Legacy filenames are mapped explicitly; draft, superseded and overview images do
 | ARC-03 | State ownership and invariants | core | Not yet indexed |
 | ARC-04 | Synchronous versus asynchronous work | core | Not yet indexed |
 | ARC-05 | Coupling and dependency direction | core | Not yet indexed |
-| ARC-06 | Horizontal versus vertical scaling | core | Not yet indexed |
+| ARC-06 | Horizontal versus vertical scaling | core | [Image](../../study%20pics/ARC-06.png) |
 | ARC-07 | Stateless services and externalized state | core | Not yet indexed |
 | RUN-01 | Processes, threads and isolation | core | [Image](../../study%20pics/RUN-01.png) |
 | RUN-02 | Node.js event loop and microtasks | core | [Part 1/2](../../study%20pics/RUN-02-Part-1.png) · [Part 2/2](../../study%20pics/RUN-02-Part-2.png) |
@@ -43,17 +43,17 @@ Legacy filenames are mapped explicitly; draft, superseded and overview images do
 | MSG-01 | At-most-once, at-least-once and exactly-once semantics | core | [Image](../../study%20pics/MSG-01.png) |
 | MSG-09 | Queue versus pub/sub versus durable event log | core | [Image](../../study%20pics/MSG-09.png) |
 | WF-01 | Durable workflows versus in-memory orchestration | core | [Image](../../study%20pics/WF-01.png) |
-| WF-08 | State machines and legal transitions | core | Not yet indexed |
+| WF-08 | State machines and legal transitions | core | [Part 1/2](../../study%20pics/WF-08-Part-1.png) · [Part 2/2](../../study%20pics/WF-08-Part-2.png) |
 | RES-01 | Timeouts and deadline propagation | core | [Image](../../study%20pics/RES-01.png) |
-| RES-02 | Exponential backoff and jitter | core | Not yet indexed |
+| RES-02 | Exponential backoff and jitter | core | [Image](../../study%20pics/RES-02.png) |
 | RES-09 | Health checks versus actual availability | core | Not yet indexed |
 | RES-10 | Partial failure and ambiguous acknowledgment | core | Not yet indexed |
 | CACHE-01 | Cache-aside, read-through and write-through | core | [Image](../../study%20pics/CACHE-01.png) |
-| CACHE-02 | TTL, freshness and invalidation | core | Not yet indexed |
+| CACHE-02 | TTL, freshness and invalidation | core | [Image](../../study%20pics/CACHE-02.png) |
 | API-01 | REST resource design and HTTP semantics | core | [Image](../../study%20pics/API-01.png) |
 | API-02 | Request validation and boundary schemas | core | Not yet indexed |
 | API-03 | Error contracts and safe disclosure | core | Not yet indexed |
-| API-04 | Synchronous responses versus 202 Accepted | core | Not yet indexed |
+| API-04 | Synchronous responses versus 202 Accepted | core | [Image](../../study%20pics/API-04.png) |
 | API-09 | API gateway and reverse proxy boundaries | core | Not yet indexed |
 | SEC-01 | Authentication versus authorization | core | [Part 1/2](../../study%20pics/SEC-01-Part-1.png) · [Part 2/2](../../study%20pics/SEC-01-Part-2.png) |
 | SEC-02 | Sessions, cookies and bearer tokens | core | [Part 1/2](../../study%20pics/SEC-02-Part-1.png) · [Part 2/2](../../study%20pics/SEC-02-Part-2.png) |
@@ -67,30 +67,30 @@ Legacy filenames are mapped explicitly; draft, superseded and overview images do
 | FE-02 | React render lifecycle and state snapshots | core | [Image](../../study%20pics/FRONTEND-01.png) |
 | FE-03 | Effects, dependencies and cleanup | core | Not yet indexed |
 | FE-05 | Client state versus server state | core | Not yet indexed |
-| FE-08 | SSR, CSR, SSG and hydration | core | Not yet indexed |
+| FE-08 | SSR, CSR, SSG and hydration | core | [Part 1/3](../../study%20pics/FE-08-Part-1.png) · [Part 2/3](../../study%20pics/FE-08-Part-2.png) · [Part 3/3](../../study%20pics/FE-08-Part-3.png) |
 | FE-13 | Accessibility and keyboard semantics | core | Not yet indexed |
 | FE-15 | React reconciliation and stable keys | core | Not yet indexed |
 | INF-01 | Containers versus virtual machines | core | [Image](../../study%20pics/INF-01.png) |
 | INF-02 | Immutable images and reproducible builds | core | Not yet indexed |
-| INF-03 | Kubernetes Pods, Deployments and ReplicaSets | core | Not yet indexed |
+| INF-03 | Kubernetes Pods, Deployments and ReplicaSets | core | [Part 1/2](../../study%20pics/INF-03-Part-1.png) · [Part 2/2](../../study%20pics/INF-03-Part-2.png) |
 | INF-04 | Services, DNS and load balancing | core | Not yet indexed |
 | INF-09 | Configuration, Secrets and environment injection | core | Not yet indexed |
 | OBS-01 | Logs, metrics and distributed traces | core | [Image](../../study%20pics/OBS-01.png) |
-| OBS-03 | SLIs, SLOs and error budgets | core | Not yet indexed |
+| OBS-03 | SLIs, SLOs and error budgets | core | [Image](../../study%20pics/OBS-03.png) |
 | OBS-04 | Latency percentiles and tail amplification | core | Not yet indexed |
 | OBS-12 | Runbooks and blameless postmortems | core | Not yet indexed |
 | DEL-01 | Unit, integration and end-to-end testing | core | [Image](../../study%20pics/DEL-01.png) |
 | DEL-03 | Mocks, fakes and real dependencies | core | Not yet indexed |
-| DEL-06 | CI pipelines and reproducible artifacts | core | Not yet indexed |
+| DEL-06 | CI pipelines and reproducible artifacts | core | [Image](../../study%20pics/DEL-06.png) |
 | DEL-10 | Code review and verification of generated code | core | Not yet indexed |
 | DEL-11 | Git branching, integration and conflict custody | core | Not yet indexed |
 | APP-01 | TypeScript types versus runtime validation | core | [Image](../../study%20pics/APP-01.png) |
-| APP-02 | Discriminated unions and exhaustive handling | core | Not yet indexed |
+| APP-02 | Discriminated unions and exhaustive handling | core | [Image](../../study%20pics/APP-02.png) |
 | APP-04 | Error handling and resource cleanup | core | Not yet indexed |
 | APP-05 | Domain logic versus transport and persistence | core | Not yet indexed |
 | APP-10 | Configuration validation and fail-fast startup | core | Not yet indexed |
 | AI-01 | LLM providers as unreliable external systems | core | [Part 1/2](../../study%20pics/AI-01-Part-1.png) · [Part 2/2](../../study%20pics/AI-01-Part-2.png) |
-| AI-02 | Structured output and validation | core | Not yet indexed |
+| AI-02 | Structured output and validation | core | [Image](../../study%20pics/AI-02.png) |
 | AI-05 | Context windows and token budgeting | core | Not yet indexed |
 | PRO-01 | Requirements and non-functional constraints | core | [Image](../../study%20pics/PRO-01.png) |
 | PRO-02 | Invariants versus best-effort guarantees | core | Not yet indexed |
@@ -302,7 +302,7 @@ Legacy filenames are mapped explicitly; draft, superseded and overview images do
 | [AI-OVERVIEW.png](../../study%20pics/AI-OVERVIEW.png) | overview | AI | Supplementary LLM application integration overview. Original embedded AI-01 heading and some cross-references are inaccurate; do not treat as AI-01 or as authoritative catalogue mapping. |
 | [CON-01.png](../../study%20pics/CON-01.png) | draft | RUN-03 | Accidentally generated concurrency/parallelism/asynchrony overview, invalid catalogue heading. Related to RUN-01 and RUN-03; review against actual competency before promotion. No discovery credit for RUN-03. |
 | [DATABASES-01.png](../../study%20pics/DATABASES-01.png) | superseded | DAT-04 | Original general indexes screenshot, superseded by DAT-04 two-part reference; inferred from session history and legacy filename. |
-| [DEV-01.png](../../study%20pics/DEV-01.png) | draft | DEL-06 | Accidentally generated CI/CD overview, invalid catalogue heading. Related to DEL-06; review against actual competency before promotion. No discovery credit for DEL-06. |
+| [DEV-01.png](../../study%20pics/DEV-01.png) | superseded | DEL-06 | Accidentally generated CI/CD overview with invalid catalogue heading; superseded by DEL-06 reference card. No discovery credit from this draft alone. |
 | [SEC-01.png](../../study%20pics/SEC-01.png) | superseded | SEC-01 | Renamed legacy SECURITY-01 screenshot; superseded by SEC-01 two-part reference. |
 
 ## Legacy filename and content notes
@@ -315,7 +315,12 @@ Legacy filenames are mapped explicitly; draft, superseded and overview images do
 | [DAT-01-Part-2.png](../../study%20pics/DAT-01-Part-2.png) | DAT-01 | Existing split-card filename; relational versus document modeling edition. |
 | [DAT-04-1.png](../../study%20pics/DAT-04-1.png) | DAT-04 | Existing split-card filename; corrected selectivity/composite-order edition. |
 | [DAT-04-2.png](../../study%20pics/DAT-04-2.png) | DAT-04 | Existing split-card filename; corrected selectivity/composite-order edition. |
+| [FE-08-Part-1.png](../../study%20pics/FE-08-Part-1.png) | FE-08 | Existing split-card filename; SSR CSR SSG and hydration edition. |
+| [FE-08-Part-2.png](../../study%20pics/FE-08-Part-2.png) | FE-08 | Existing split-card filename; SSR CSR SSG and hydration edition. |
+| [FE-08-Part-3.png](../../study%20pics/FE-08-Part-3.png) | FE-08 | Existing split-card filename; SSR CSR SSG and hydration edition. |
 | [FRONTEND-01.png](../../study%20pics/FRONTEND-01.png) | FE-02 | Legacy screenshot filename; canonical React render lifecycle and state snapshots competency. |
+| [INF-03-Part-1.png](../../study%20pics/INF-03-Part-1.png) | INF-03 | Existing split-card filename; Kubernetes Pods Deployments and ReplicaSets edition. |
+| [INF-03-Part-2.png](../../study%20pics/INF-03-Part-2.png) | INF-03 | Existing split-card filename; Kubernetes Pods Deployments and ReplicaSets edition. |
 | [RUN-02-Part-1.png](../../study%20pics/RUN-02-Part-1.png) | RUN-02 | Existing split-card filename; Node.js event loop and microtasks edition. |
 | [RUN-02-Part-2.png](../../study%20pics/RUN-02-Part-2.png) | RUN-02 | Existing split-card filename; Node.js event loop and microtasks edition. |
 | [SEC-01-Part-1.png](../../study%20pics/SEC-01-Part-1.png) | SEC-01 | Existing split-card filename; authentication versus authorization edition. |
@@ -324,3 +329,5 @@ Legacy filenames are mapped explicitly; draft, superseded and overview images do
 | [SEC-02-Part-2.png](../../study%20pics/SEC-02-Part-2.png) | SEC-02 | Existing split-card filename; sessions cookies and bearer tokens edition. |
 | [TXN-08-01.png](../../study%20pics/TXN-08-01.png) | TXN-08 | Existing split-card filename; corrected idempotency edition. |
 | [TXN-08-2.png](../../study%20pics/TXN-08-2.png) | TXN-08 | Existing split-card filename; corrected atomic deduplication edition. |
+| [WF-08-Part-1.png](../../study%20pics/WF-08-Part-1.png) | WF-08 | Existing split-card filename; state machines and legal transitions edition. |
+| [WF-08-Part-2.png](../../study%20pics/WF-08-Part-2.png) | WF-08 | Existing split-card filename; state machines and legal transitions edition. |
