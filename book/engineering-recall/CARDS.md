@@ -10,7 +10,7 @@ Legacy filenames are mapped explicitly; draft, superseded and overview images do
 
 | Depth | Topics with current cards | Catalogue topics |
 | --- | ---: | ---: |
-| L1 | 33 | 78 |
+| L1 | 40 | 78 |
 | L2 | 0 | 120 |
 | L3 | 0 | 45 |
 | L4 | 0 | 17 |
@@ -20,20 +20,20 @@ Legacy filenames are mapped explicitly; draft, superseded and overview images do
 | Topic | Competency | Priority | Reference cards |
 | --- | --- | --- | --- |
 | ARC-01 | Module and service boundaries | core | [Image](../../study%20pics/ARC-01.png) |
-| ARC-03 | State ownership and invariants | core | Not yet indexed |
+| ARC-03 | State ownership and invariants | core | [Image](../../study%20pics/ARC-03.png) |
 | ARC-04 | Synchronous versus asynchronous work | core | Not yet indexed |
 | ARC-05 | Coupling and dependency direction | core | Not yet indexed |
 | ARC-06 | Horizontal versus vertical scaling | core | [Image](../../study%20pics/ARC-06.png) |
 | ARC-07 | Stateless services and externalized state | core | Not yet indexed |
 | RUN-01 | Processes, threads and isolation | core | [Image](../../study%20pics/RUN-01.png) |
 | RUN-02 | Node.js event loop and microtasks | core | [Part 1/2](../../study%20pics/RUN-02-Part-1.png) · [Part 2/2](../../study%20pics/RUN-02-Part-2.png) |
-| RUN-03 | Async I/O versus CPU-bound work | core | Not yet indexed |
-| RUN-05 | Race conditions and critical sections | core | Not yet indexed |
+| RUN-03 | Async I/O versus CPU-bound work | core | [Image](../../study%20pics/RUN-03.png) |
+| RUN-05 | Race conditions and critical sections | core | [Image](../../study%20pics/RUN-05.png) |
 | RUN-09 | DNS resolution and caching | core | Not yet indexed |
 | RUN-10 | TLS and certificate trust | core | Not yet indexed |
 | RUN-14 | Complexity and data structure choice | core | Not yet indexed |
 | DAT-01 | Relational versus document modeling | core | [Part 1/2](../../study%20pics/DAT-01-Part-1.png) · [Part 2/2](../../study%20pics/DAT-01-Part-2.png) |
-| DAT-02 | Primary, foreign and unique keys | core | Not yet indexed |
+| DAT-02 | Primary, foreign and unique keys | core | [Image](../../study%20pics/DAT-02.png) |
 | DAT-03 | Normalization and denormalization | core | Not yet indexed |
 | DAT-04 | Index selectivity and composite index order | core | [Part 1/2](../../study%20pics/DAT-04-1.png) · [Part 2/2](../../study%20pics/DAT-04-2.png) |
 | DAT-06 | N+1 queries and batching | core | Not yet indexed |
@@ -57,7 +57,7 @@ Legacy filenames are mapped explicitly; draft, superseded and overview images do
 | API-09 | API gateway and reverse proxy boundaries | core | Not yet indexed |
 | SEC-01 | Authentication versus authorization | core | [Part 1/2](../../study%20pics/SEC-01-Part-1.png) · [Part 2/2](../../study%20pics/SEC-01-Part-2.png) |
 | SEC-02 | Sessions, cookies and bearer tokens | core | [Part 1/2](../../study%20pics/SEC-02-Part-1.png) · [Part 2/2](../../study%20pics/SEC-02-Part-2.png) |
-| SEC-05 | Object-level authorization and IDOR | core | Not yet indexed |
+| SEC-05 | Object-level authorization and IDOR | core | [Image](../../study%20pics/SEC-05.png) |
 | SEC-09 | XSS and output encoding | core | Not yet indexed |
 | SEC-10 | CORS and browser origin policy | core | Not yet indexed |
 | SEC-11 | Secrets management and rotation | core | Not yet indexed |
@@ -66,7 +66,7 @@ Legacy filenames are mapped explicitly; draft, superseded and overview images do
 | FE-01 | Browser rendering and performance | core | Not yet indexed |
 | FE-02 | React render lifecycle and state snapshots | core | [Image](../../study%20pics/FRONTEND-01.png) |
 | FE-03 | Effects, dependencies and cleanup | core | Not yet indexed |
-| FE-05 | Client state versus server state | core | Not yet indexed |
+| FE-05 | Client state versus server state | core | [Image](../../study%20pics/FE-05.png) |
 | FE-08 | SSR, CSR, SSG and hydration | core | [Part 1/3](../../study%20pics/FE-08-Part-1.png) · [Part 2/3](../../study%20pics/FE-08-Part-2.png) · [Part 3/3](../../study%20pics/FE-08-Part-3.png) |
 | FE-13 | Accessibility and keyboard semantics | core | Not yet indexed |
 | FE-15 | React reconciliation and stable keys | core | Not yet indexed |
@@ -93,7 +93,7 @@ Legacy filenames are mapped explicitly; draft, superseded and overview images do
 | AI-02 | Structured output and validation | core | [Image](../../study%20pics/AI-02.png) |
 | AI-05 | Context windows and token budgeting | core | Not yet indexed |
 | PRO-01 | Requirements and non-functional constraints | core | [Image](../../study%20pics/PRO-01.png) |
-| PRO-02 | Invariants versus best-effort guarantees | core | Not yet indexed |
+| PRO-02 | Invariants versus best-effort guarantees | core | [Image](../../study%20pics/PRO-02.png) |
 | PRO-03 | Trade-off communication and alternatives | core | Not yet indexed |
 | PRO-04 | Source versus design versus runtime evidence | core | Not yet indexed |
 | PRO-09 | Code ownership and AI-assisted engineering | core | Not yet indexed |
@@ -300,7 +300,7 @@ Legacy filenames are mapped explicitly; draft, superseded and overview images do
 | Image | Kind | Related topic/domain | Note |
 | --- | --- | --- | --- |
 | [AI-OVERVIEW.png](../../study%20pics/AI-OVERVIEW.png) | overview | AI | Supplementary LLM application integration overview. Original embedded AI-01 heading and some cross-references are inaccurate; do not treat as AI-01 or as authoritative catalogue mapping. |
-| [CON-01.png](../../study%20pics/CON-01.png) | draft | RUN-03 | Accidentally generated concurrency/parallelism/asynchrony overview, invalid catalogue heading. Related to RUN-01 and RUN-03; review against actual competency before promotion. No discovery credit for RUN-03. |
+| [CON-01.png](../../study%20pics/CON-01.png) | superseded | RUN-03 | Accidentally generated concurrency/parallelism/asynchrony overview with invalid catalogue heading; superseded by RUN-03 reference card. |
 | [DATABASES-01.png](../../study%20pics/DATABASES-01.png) | superseded | DAT-04 | Original general indexes screenshot, superseded by DAT-04 two-part reference; inferred from session history and legacy filename. |
 | [DEV-01.png](../../study%20pics/DEV-01.png) | superseded | DEL-06 | Accidentally generated CI/CD overview with invalid catalogue heading; superseded by DEL-06 reference card. No discovery credit from this draft alone. |
 | [SEC-01.png](../../study%20pics/SEC-01.png) | superseded | SEC-01 | Renamed legacy SECURITY-01 screenshot; superseded by SEC-01 two-part reference. |

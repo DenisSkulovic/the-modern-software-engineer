@@ -6,7 +6,7 @@ Reference materials: [visual index](../../engineering-recall/CARDS.md). Next ses
 
 | Depth | Explored | Current reference available (explored) | Total |
 | --- | ---: | ---: | ---: |
-| L1 | 19 | 19 | 78 |
+| L1 | 40 | 40 | 78 |
 | L2 | 0 | 0 | 120 |
 | L3 | 0 | 0 | 45 |
 | L4 | 0 | 0 | 17 |
@@ -36,30 +36,44 @@ Domains explored: 17/17.
 | 17 | 2026-12-01 | AI-01 | LLM providers as unreliable external systems |
 | 18 | 2026-12-01 | PRO-01 | Requirements and non-functional constraints |
 | 19 | 2026-12-01 | TXN-08 | Idempotency keys and operation identity |
+| 20 | 2026-12-03 | AI-02 | Structured output and validation |
+| 21 | 2026-12-03 | API-04 | Synchronous responses versus 202 Accepted |
+| 22 | 2026-12-03 | APP-02 | Discriminated unions and exhaustive handling |
+| 23 | 2026-12-03 | ARC-06 | Horizontal versus vertical scaling |
+| 24 | 2026-12-03 | CACHE-02 | TTL, freshness and invalidation |
+| 25 | 2026-12-03 | DAT-01 | Relational versus document modeling |
+| 26 | 2026-12-03 | DEL-06 | CI pipelines and reproducible artifacts |
+| 27 | 2026-12-03 | FE-08 | SSR, CSR, SSG and hydration |
+| 28 | 2026-12-03 | INF-03 | Kubernetes Pods, Deployments and ReplicaSets |
+| 29 | 2026-12-03 | OBS-03 | SLIs, SLOs and error budgets |
+| 30 | 2026-12-03 | RES-02 | Exponential backoff and jitter |
+| 31 | 2026-12-03 | RUN-02 | Node.js event loop and microtasks |
+| 32 | 2026-12-03 | SEC-02 | Sessions, cookies and bearer tokens |
+| 33 | 2026-12-03 | WF-08 | State machines and legal transitions |
+| 34 | 2026-12-04 | ARC-03 | State ownership and invariants |
+| 35 | 2026-12-04 | DAT-02 | Primary, foreign and unique keys |
+| 36 | 2026-12-04 | FE-05 | Client state versus server state |
+| 37 | 2026-12-04 | PRO-02 | Invariants versus best-effort guarantees |
+| 38 | 2026-12-04 | RUN-03 | Async I/O versus CPU-bound work |
+| 39 | 2026-12-04 | RUN-05 | Race conditions and critical sections |
+| 40 | 2026-12-04 | SEC-05 | Object-level authorization and IDOR |
 
 ## Remaining L1 competencies
 
-### ARC · Architecture and system design (1/6 explored)
+### ARC · Architecture and system design (3/6 explored)
 
-- `ARC-03` — State ownership and invariants
 - `ARC-04` — Synchronous versus asynchronous work
 - `ARC-05` — Coupling and dependency direction
-- `ARC-06` — Horizontal versus vertical scaling
 - `ARC-07` — Stateless services and externalized state
 
-### RUN · Runtime, networking and concurrency foundations (1/7 explored)
+### RUN · Runtime, networking and concurrency foundations (4/7 explored)
 
-- `RUN-02` — Node.js event loop and microtasks
-- `RUN-03` — Async I/O versus CPU-bound work
-- `RUN-05` — Race conditions and critical sections
 - `RUN-09` — DNS resolution and caching
 - `RUN-10` — TLS and certificate trust
 - `RUN-14` — Complexity and data structure choice
 
-### DAT · Database design and query performance (1/6 explored)
+### DAT · Database design and query performance (3/6 explored)
 
-- `DAT-01` — Relational versus document modeling
-- `DAT-02` — Primary, foreign and unique keys
 - `DAT-03` — Normalization and denormalization
 - `DAT-06` — N+1 queries and batching
 - `DAT-09` — SQL injection and parameterization
@@ -72,81 +86,69 @@ All L1 topics explored.
 
 All L1 topics explored.
 
-### WF · Durable workflows and recovery (1/2 explored)
+### WF · Durable workflows and recovery (2/2 explored)
 
-- `WF-08` — State machines and legal transitions
+All L1 topics explored.
 
-### RES · Resilience and failure containment (1/4 explored)
+### RES · Resilience and failure containment (2/4 explored)
 
-- `RES-02` — Exponential backoff and jitter
 - `RES-09` — Health checks versus actual availability
 - `RES-10` — Partial failure and ambiguous acknowledgment
 
-### CACHE · Caching and data delivery (1/2 explored)
+### CACHE · Caching and data delivery (2/2 explored)
 
-- `CACHE-02` — TTL, freshness and invalidation
+All L1 topics explored.
 
-### API · HTTP APIs and service contracts (1/5 explored)
+### API · HTTP APIs and service contracts (2/5 explored)
 
 - `API-02` — Request validation and boundary schemas
 - `API-03` — Error contracts and safe disclosure
-- `API-04` — Synchronous responses versus 202 Accepted
 - `API-09` — API gateway and reverse proxy boundaries
 
-### SEC · Security, identity, authorization and privacy (1/8 explored)
+### SEC · Security, identity, authorization and privacy (3/8 explored)
 
-- `SEC-02` — Sessions, cookies and bearer tokens
-- `SEC-05` — Object-level authorization and IDOR
 - `SEC-09` — XSS and output encoding
 - `SEC-10` — CORS and browser origin policy
 - `SEC-11` — Secrets management and rotation
 - `SEC-12` — Least privilege and service identity
 - `SEC-15` — Encryption at rest and in transit
 
-### FE · Frontend, browser and client state (1/7 explored)
+### FE · Frontend, browser and client state (3/7 explored)
 
 - `FE-01` — Browser rendering and performance
 - `FE-03` — Effects, dependencies and cleanup
-- `FE-05` — Client state versus server state
-- `FE-08` — SSR, CSR, SSG and hydration
 - `FE-13` — Accessibility and keyboard semantics
 - `FE-15` — React reconciliation and stable keys
 
-### INF · Containers, Kubernetes and infrastructure (1/5 explored)
+### INF · Containers, Kubernetes and infrastructure (2/5 explored)
 
 - `INF-02` — Immutable images and reproducible builds
-- `INF-03` — Kubernetes Pods, Deployments and ReplicaSets
 - `INF-04` — Services, DNS and load balancing
 - `INF-09` — Configuration, Secrets and environment injection
 
-### OBS · Observability, SRE and performance (1/4 explored)
+### OBS · Observability, SRE and performance (2/4 explored)
 
-- `OBS-03` — SLIs, SLOs and error budgets
 - `OBS-04` — Latency percentiles and tail amplification
 - `OBS-12` — Runbooks and blameless postmortems
 
-### DEL · Delivery, testing and change safety (1/5 explored)
+### DEL · Delivery, testing and change safety (2/5 explored)
 
 - `DEL-03` — Mocks, fakes and real dependencies
-- `DEL-06` — CI pipelines and reproducible artifacts
 - `DEL-10` — Code review and verification of generated code
 - `DEL-11` — Git branching, integration and conflict custody
 
-### APP · Application engineering and TypeScript/Python (1/5 explored)
+### APP · Application engineering and TypeScript/Python (2/5 explored)
 
-- `APP-02` — Discriminated unions and exhaustive handling
 - `APP-04` — Error handling and resource cleanup
 - `APP-05` — Domain logic versus transport and persistence
 - `APP-10` — Configuration validation and fail-fast startup
 
-### AI · AI integration, agents and spend governance (1/3 explored)
+### AI · AI integration, agents and spend governance (2/3 explored)
 
-- `AI-02` — Structured output and validation
 - `AI-05` — Context windows and token budgeting
 
-### PRO · Production judgment and interview synthesis (1/5 explored)
+### PRO · Production judgment and interview synthesis (2/5 explored)
 
-- `PRO-02` — Invariants versus best-effort guarantees
 - `PRO-03` — Trade-off communication and alternatives
 - `PRO-04` — Source versus design versus runtime evidence
 - `PRO-09` — Code ownership and AI-assisted engineering
